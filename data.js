@@ -447,6 +447,7 @@ const libraryData = {
                     title: "Тетрадь Ашшу-Намтар",
                     description: "записи о том, как умирали цари",
                     cover: "📙",
+                    coverImage: "images/quadernus-asshu-namtar.png",
                     languages: {
                         "Латынь": "Quadernus Ashshu-Namtar"
                     },
@@ -457,6 +458,7 @@ const libraryData = {
                     title: "Книга Ойкумена-Тла",
                     description: "карта мест, которых нет на картах",
                     cover: "📘",
+                    coverImage: "images/liber-oikoumena-tla.png",
                     languages: {
                         "Латынь": "Liber Oikoumena-Tla"
                     },
@@ -467,6 +469,7 @@ const libraryData = {
                     title: "Свиток Ин-Кхариб",
                     description: "песни, которыми зовут песчаных духов",
                     cover: "📜",
+                    coverImage: "images/volumen-in-kharib.png",
                     languages: {
                         "Латынь": "Volumen In-Kharib"
                     },
@@ -477,6 +480,7 @@ const libraryData = {
                     title: "Кодекс Шэнь-Ло",
                     description: "дыхательные упражнения для входа в чужие тела",
                     cover: "📗",
+                    coverImage: "images/codex-shen-lo.png",
                     languages: {
                         "Латынь": "Codex Shen-Lo"
                     },
@@ -487,6 +491,7 @@ const libraryData = {
                     title: "Книга Тару-Манну",
                     description: "молитвы, на которые отвечает тишина",
                     cover: "📕",
+                    coverImage: "images/liber-taru-mannu.png",
                     languages: {
                         "Латынь": "Liber Taru-Mannu"
                     },
@@ -497,6 +502,7 @@ const libraryData = {
                     title: "Гримуар Ксандриэль",
                     description: "ловушки для демонов, пойманных на слове",
                     cover: "📙",
+                    coverImage: "images/grimorium-xandriel.png",
                     languages: {
                         "Латынь": "Grimorium Xandriel"
                     },
@@ -507,6 +513,7 @@ const libraryData = {
                     title: "Книга Вэй-Нара",
                     description: "рецепты из трав, растущих на кладбищах",
                     cover: "📗",
+                    coverImage: "images/liber-wei-nara.png",
                     languages: {
                         "Латынь": "Liber Wei-Nara"
                     },
@@ -517,6 +524,7 @@ const libraryData = {
                     title: "Свиток Агла-Мор",
                     description: "обряды, стирающие память о свидетелях",
                     cover: "📜",
+                    coverImage: "images/volumen-agla-mor.png",
                     languages: {
                         "Латынь": "Volumen Agla-Mor"
                     },
@@ -527,6 +535,7 @@ const libraryData = {
                     title: "Кодекс Джа-Хаззу",
                     description: "как говорить с вещами, потерянными в мире",
                     cover: "📘",
+                    coverImage: "images/codex-ja-hazzu.png",
                     languages: {
                         "Латынь": "Codex Ja-Hazzu"
                     },
@@ -547,6 +556,7 @@ const libraryData = {
                     title: "Апокриф Нга-Шубба",
                     description: "о том, что было до первого слова",
                     cover: "📕",
+                    coverImage: "images/apocryphon-nga-shubba.png",
                     languages: {
                         "Латынь": "Apocryphon Nga-Shubba"
                     },
@@ -1017,6 +1027,7 @@ const libraryData = {
                     title: "История русской поэзии XX века как история магических практик",
                     description: "краткий конспект лекций для внутреннего круга",
                     cover: "📁",
+                    coverImage: "images/historia-poesis-russicae.png",
                     languages: {
                         "Латынь": "Historia Poesis Russicae Saeculi XX ut Historia Practicarum Magicarum"
                     },

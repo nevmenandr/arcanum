@@ -300,7 +300,7 @@ const libraryData = {
                     id: 21,
                     title: "Трактат о Невидимом: Почему Нас Не Видят",
                     cover: "📕",
-                    coverImage: "de-invisibili.png",
+                    coverImage: "images/de-invisibili.png",
                     languages: {
                         "Латынь": "Tractatus de Invisibili: Cur Non Videamur",
                         "Древнегреческий": "Πραγματεία περὶ τοῦ Ἀοράτου",
@@ -336,7 +336,7 @@ const libraryData = {
                     id: 22,
                     title: "Дневник Ученика: 10 Лет в Подвале",
                     cover: "📓",
-                    coverImage: "diarius-discipuli.png",
+                    coverImage: "images/diarius-discipuli.png",
                     languages: {
                         "Латынь": "Diarius Discipuli: Decem Annorum in Subterraneo"
                     },
@@ -346,7 +346,7 @@ const libraryData = {
                     id: 23,
                     title: "Письма к Себе из Прошлой Жизни",
                     cover: "📔",
-                    coverImage: "epistolae-vitae-prioris.png",
+                    coverImage: "images/epistolae-vitae-prioris.png",
                     languages: {
                         "Латынь": "Epistolae ad Me Ipsum ex Vita Priore"
                     },
@@ -356,7 +356,7 @@ const libraryData = {
                     id: 24,
                     title: "Исповедь Некроманта: Я Не Хотел",
                     cover: "📓",
-                    coverImage: "confessio-necromantis.png",
+                    coverImage: "images/confessio-necromantis.png",
                     languages: {
                         "Латынь": "Confessio Necromantis: Nolui"
                     },
@@ -377,7 +377,7 @@ const libraryData = {
                     title: "Книга Агарты",
                     description: "толкование снов, украденных у спящих богов",
                     cover: "📕",
-                    coverImage: "liber-agarta.png",
+                    coverImage: "images/liber-agarta.png",
                     languages: {
                         "Латынь": "Liber Agarta",
                         "Санскрит": "अगर्त ग्रन्थ",
@@ -392,7 +392,7 @@ const libraryData = {
                     title: "Книга Фуаран",
                     description: "азбука огня, читается только в темноте",
                     cover: "📙",
-                    coverImage: "liber-fuaran.png",
+                    coverImage: "images/liber-fuaran.png",
                     languages: {
                         "Латынь": "Liber Fuaran"
                     },
@@ -403,7 +403,7 @@ const libraryData = {
                     title: "Свиток Кхар-Ульм",
                     description: "печати, запирающие двери между мирами",
                     cover: "📜",
-                    coverImage: "volumen-khar-ulm.png",
+                    coverImage: "images/volumen-khar-ulm.png",
                     languages: {
                         "Латынь": "Volumen Khar-Ulm"
                     },
@@ -414,7 +414,7 @@ const libraryData = {
                     title: "Кодекс Зерафиэль",
                     description: "ангельские имена, вызывающие бурю",
                     cover: "📘",
-                    coverImage: "codex-zeraphiel.png",
+                    coverImage: "images/codex-zeraphiel.png",
                     languages: {
                         "Латынь": "Codex Zeraphiel"
                     },
@@ -425,7 +425,7 @@ const libraryData = {
                     title: "Гримуар Маль-Тэссар",
                     description: "искусство забывать чужие лица",
                     cover: "📗",
-                    coverImage: "grimorium-mal-tessar.png",
+                    coverImage: "images/grimorium-mal-tessar.png",
                     languages: {
                         "Латынь": "Grimorium Mal-Tessar"
                     },
@@ -436,7 +436,7 @@ const libraryData = {
                     title: "Книга Йор-Ваал",
                     description: "родословная теней, живущих под лестницей",
                     cover: "📕",
-                    coverImage: "liber-yor-vaal.png",
+                    coverImage: "images/liber-yor-vaal.png",
                     languages: {
                         "Латынь": "Liber Yor-Vaal"
                     },

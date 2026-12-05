@@ -311,7 +311,7 @@ const libraryData = {
                 {
                     id: 78,
                     title: "Вздох Агатота: Наука Тёмной Поэзии",
-                    description: "трактат чернокнижника Дарквира, написанный при содействии артефакта Глаз Агамота",
+                    description: "трактат чернокнижника Дарквира, написанный при содействии артефакта Уста Агатота",
                     cover: "👁",
                     languages: {
                         "Латынь": "Suspirium Agatothi: Scientia Poesis Tenebrarum",

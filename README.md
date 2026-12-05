@@ -20,7 +20,7 @@
 
 Создан универсальный шаблон `books/template.html`
 
-### Структура страницы
+## Структура страницы
 
 ```
 ┌─────────────────────────────────────┐
@@ -90,11 +90,18 @@
 
 3. **Удалите ненужные блоки** — все секции опциональны, кроме заголовка.
 
-4. **Обновите `books.json`** — добавьте ссылку на новую страницу:
-   ```json
+4. **Обновите `data.js`** — найдите объект книги и добавьте ссылку на страницу:
+   ```javascript
    {
-     "hasSeparatePage": true,
-     "pageUrl": "books/my-book.html"
+       id: 42,
+       title: "Название книги",
+       description: "описание",
+       cover: "📕",
+       coverImage: "images/my-book.png",
+       languages: { ... },
+       condition: "...",
+       hasSeparatePage: true,
+       pageUrl: "books/my-book.html"
    }
    ```
 

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика — Библиотека Запретных Знаний</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         ШАПКА
+         ============================================================ -->
+    <header class="site-header">
+        <h1>📊 Статистика Библиотеки</h1>
+        <p class="subtitle">Реестр, ведущийся хранителями с незапамятных времён</p>
+    </header>
+
+    <div class="stats-page">
+
+        <a href="index.html" class="back-link">← Вернуться в каталог</a>
+
+        <!-- ============================================================
+             ОБЩАЯ СТАТИСТИКА (карточки)
+             Заполняется динамически из data.js
+             ============================================================ -->
+        <section class="stats-overview" id="statsOverview">
+            <!-- Карточки вставит stats.js -->
+        </section>
+
+        <!-- ============================================================
+             РАЗДЕЛЫ: количество книг в каждом
+             ============================================================ -->
+        <section class="stats-section">
+            <h2 class="stats-section-title">📚 Распределение книг по разделам</h2>
+            <div id="sectionsChart" class="stats-chart">
+                <!-- Бар-чарт вставит stats.js -->
+            </div>
+        </section>
+
+        <!-- ============================================================
+             ОСОБЫЕ ОГРАНИЧЕНИЯ
+             ============================================================ -->
+        <section class="stats-section">
+            <h2 class="stats-section-title">⚠️ Особые условия чтения</h2>
+            <div id="restrictionsStats" class="stats-grid">
+                <!-- Карточки ограничений вставит stats.js -->
+            </div>
+        </section>
+
+        <!-- ============================================================
+             ЯЗЫКИ
+             ============================================================ -->
+        <section class="stats-section">
+            <h2 class="stats-section-title">🌐 Языки, на которых написаны книги</h2>
+            <div id="languagesStats" class="stats-list">
+                <!-- Список языков вставит stats.js -->
+            </div>
+        </section>
+
+        <!-- ============================================================
+             ЭМОДЗИ-ОБЛОЖКИ
+             ============================================================ -->
+        <section class="stats-section">
+            <h2 class="stats-section-title">✨ Распределение обложек</h2>
+            <div id="coversStats" class="stats-covers">
+                <!-- Эмодзи-статистика вставит stats.js -->
+            </div>
+        </section>
+
+        <a href="index.html" class="back-link" style="display:block; margin-top: 40px;">← Вернуться в каталог</a>
+
+    </div>
+
+    <!-- ============================================================
+         ПОДВАЛ
+         ============================================================ -->
+    <footer class="site-footer">
+        <p>© Хранители Библиотеки. Статистика обновляется при каждом открытии страницы.</p>
+        <p class="footer-note">Любое совпадение с реально существующими библиотеками случайно и крайне нежелательно.</p>
+    </footer>
+
+    <!-- Подключение данных и скрипта статистики -->
+    <script src="data.js"></script>
+    <script>
+    /* ============================================================
+       STATS.JS — подсчёт и рендеринг статистики
+       ============================================================ */
+    (function () {
+        'use strict';
+
+        if (typeof libraryData === 'undefined') {
+            document.body.innerHTML = '<p style="padding:40px;color:#ff6b6b;">Ошибка: data.js не загружен.</p>';
+            return;
+        }
+
+        // ---------- СБОР ДАННЫХ ----------
+
+        const sections = libraryData.sections || [];
+        const allBooks = sections.flatMap(s => s.books || []);
+        const totalBooks = allBooks.length;
+        const totalSections = sections.length;
+
+        // Книги с отдельной страницей
+        const booksWithPage = allBooks.filter(b => b.hasSeparatePage).length;
+
+        // Книги с описанием
+        const booksWithDesc = allBooks.filter(b => b.description && b.description.trim()).length;
+
+        // Книги с условиями
+        const booksWithCondition = allBooks.filter(b => b.condition && b.condition.trim()).length;
+
+        // Особые ограничения (по эмодзи в condition)
+        const restrictions = {
+            autumn:  { emoji: '🍂', label: 'Только осенью северного полушария', count: 0 },
+            water:   { emoji: '🌊', label: 'Нельзя переносить через водоёмы',   count: 0 },
+            dogs:    { emoji: '🐕', label: 'Нельзя читать при охотничьих собаках', count: 0 },
+            moon:    { emoji: '🌘', label: 'Вслух — только на убывающей луне',  count: 0 }
+        };
+
+        allBooks.forEach(b => {
+            const c = b.condition || '';
+            if (c.includes('🍂')) restrictions.autumn.count++;
+            if (c.includes('🌊')) restrictions.water.count++;
+            if (c.includes('🐕')) restrictions.dogs.count++;
+            if (c.includes('убывающ')) restrictions.moon.count++;
+        });
+
+        // Языки: собираем все ключи из languages
+        const langCounter = {};
+        allBooks.forEach(b => {
+            if (b.languages) {
+                Object.keys(b.languages).forEach(lang => {
+                    langCounter[lang] = (langCounter[lang] || 0) + 1;
+                });
+            }
+        });
+        const languagesSorted = Object.entries(langCounter)
+            .sort((a, b) => b[1] - a[1]);
+
+        // Эмодзи-обложки
+        const coverCounter = {};
+        allBooks.forEach(b => {
+            const c = b.cover || '📖';
+            coverCounter[c] = (coverCounter[c] || 0) + 1;
+        });
+        const coversSorted = Object.entries(coverCounter)
+            .sort((a, b) => b[1] - a[1]);
+
+        // Максимальное количество книг в разделе (для бар-чарта)
+        const maxBooksInSection = Math.max(...sections.map(s => (s.books || []).length), 1);
+
+        // ---------- РЕНДЕРИНГ: ОБЩАЯ СТАТИСТИКА ----------
+
+        const overviewEl = document.getElementById('statsOverview');
+        const overviewCards = [
+            { icon: '📚', label: 'Разделов',      value: totalSections },
+            { icon: '📖', label: 'Книг всего',    value: totalBooks },
+            { icon: '📜', label: 'С отдельной страницей', value: booksWithPage },
+            { icon: '✍️', label: 'С описанием',   value: booksWithDesc },
+            { icon: '⚠️', label: 'С условиями хранения', value: booksWithCondition }
+        ];
+
+        overviewEl.innerHTML = overviewCards.map(card => `
+            <div class="stat-card">
+                <div class="stat-icon">${card.icon}</div>
+                <div class="stat-value">${card.value}</div>
+                <div class="stat-label">${card.label}</div>
+            </div>
+        `).join('');
+
+        // ---------- РЕНДЕРИНГ: РАЗДЕЛЫ (БАР-ЧАРТ) ----------
+
+        const chartEl = document.getElementById('sectionsChart');
+        chartEl.innerHTML = sections.map(section => {
+            const count = (section.books || []).length;
+            const percent = totalBooks > 0 ? Math.round((count / totalBooks) * 100) : 0;
+            const barWidth = Math.round((count / maxBooksInSection) * 100);
+            const shortTitle = section.title.replace(/^Раздел \w+:\s*/, '');
+
+            return `
+                <div class="chart-row">
+                    <div class="chart-label" title="${escapeHTML(section.title)}">
+                        ${escapeHTML(shortTitle)}
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="width: ${barWidth}%;"></div>
+                        <span class="chart-count">${count} · ${percent}%</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // ---------- РЕНДЕРИНГ: ОСОБЫЕ ОГРАНИЧЕНИЯ ----------
+
+        const restrictionsEl = document.getElementById('restrictionsStats');
+        restrictionsEl.innerHTML = Object.values(restrictions).map(r => `
+            <div class="restriction-card">
+                <div class="restriction-emoji">${r.emoji}</div>
+                <div class="restriction-count">${r.count}</div>
+                <div class="restriction-label">${r.label}</div>
+                <div class="restriction-percent">
+                    ${totalBooks > 0 ? Math.round((r.count / totalBooks) * 100) : 0}% от всех книг
+                </div>
+            </div>
+        `).join('');
+
+        // ---------- РЕНДЕРИНГ: ЯЗЫКИ ----------
+
+        const langEl = document.getElementById('languagesStats');
+        if (languagesSorted.length === 0) {
+            langEl.innerHTML = '<p class="stats-empty">Данные о языках отсутствуют.</p>';
+        } else {
+            const maxLangCount = languagesSorted[0][1];
+            langEl.innerHTML = `
+                <p class="stats-summary">
+                    Всего языков в каталоге: <strong>${languagesSorted.length}</strong>
+                </p>
+                <div class="lang-list">
+                    ${languagesSorted.map(([lang, count]) => {
+                        const barWidth = Math.round((count / maxLangCount) * 100);
+                        return `
+                            <div class="lang-row">
+                                <div class="lang-name">${escapeHTML(lang)}</div>
+                                <div class="lang-bar-wrapper">
+                                    <div class="lang-bar" style="width: ${barWidth}%;"></div>
+                                </div>
+                                <div class="lang-count">${count}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // ---------- РЕНДЕРИНГ: ОБЛОЖКИ ----------
+
+        const coversEl = document.getElementById('coversStats');
+        coversEl.innerHTML = coversSorted.map(([emoji, count]) => {
+            const percent = totalBooks > 0 ? Math.round((count / totalBooks) * 100) : 0;
+            return `
+                <div class="cover-stat">
+                    <span class="cover-emoji">${emoji}</span>
+                    <span class="cover-count">${count}</span>
+                    <span class="cover-percent">${percent}%</span>
+                </div>
+            `;
+        }).join('');
+
+        // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+
+        function escapeHTML(str) {
+            if (str == null) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+    })();
+    </script>
+
+</body>
+</html>
+
+Теперь добавлю стили для страницы статистики в `styles.css`:
+
+<writeToFile>
+<path>styles.css</path>
+<content>
+</content>
+</writeToFile>
+
+Теперь добавлю ссылку на страницу статистики в подвал главной страницы:
+
+
+</content>
+</writeToFile>
+
+✅ Готово! Создана страница статистики и обновлена главная.
+
+
+## 🔗 Навигация
+
+- С главной страницы (`index.html`) в подвале появилась ссылка **«📊 Статистика библиотеки»**
+- Со страницы статистики — ссылка **«← Вернуться в каталог»** сверху и снизу
+
+## 📁 Финальная структура
+
+```
+/
+├── index.html           ← каталог
+├── stats.html           ← статистика (НОВОЕ)
+├── styles.css           ← все стили (обновлён)
+├── data.js              ← данные о книгах
+├── app.js               ← логика каталога
+├── generate-data.js     ← генератор из plain text
+├── books-list-example.txt
+├── README-GENERATOR.md
+├── books/
+│   ├── template.html
+│   └── agarta.html      ← (будет создан)
+└── images/
+    └── ...
+```
+
+**Что дальше?** Могу создать `books/agarta.html` с полным текстом трактата «Агарта Слова: Великое Делание Поэзии».

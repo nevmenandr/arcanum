@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека Запретных Знаний</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         ШАПКА САЙТА
+         ============================================================ -->
+    <header class="site-header">
+        <h1>⚗ Библиотека Запретных Знаний ⚗</h1>
+        <p class="subtitle">Хранилище тайн, собранных за тысячелетия</p>
+    </header>
+
+    <!-- ============================================================
+         HERO-БЛОК: ИЗОБРАЖЕНИЕ ИНТЕРЬЕРА БИБЛИОТЕКИ
+         ============================================================ -->
+    <section class="library-hero">
+        <div class="hero-image-wrapper">
+            <img 
+                src="images/library-interior.jpg" 
+                alt="Интерьер библиотеки"
+                onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
+            >
+            <div class="hero-overlay"></div>
+            <div class="hero-caption">
+                <span class="hero-title">Главный читальный зал</span>
+                <span class="hero-note">Съёмка разрешена только при свечах и только в присутствии хранителя</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         КАТАЛОГ РАЗДЕЛОВ И КНИГ
+         ============================================================ -->
+    <main id="catalog"></main>
+
+    <!-- ============================================================
+         МОДАЛЬНОЕ ОКНО С ДЕТАЛЯМИ КНИГИ
+         ============================================================ -->
+    <div id="bookModal" class="modal" role="dialog" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close" aria-label="Закрыть">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         ПОДВАЛ
+         ============================================================ -->
+    <footer class="site-footer">
+        <p>© Хранители Библиотеки. Все права утрачены в разные эпохи.</p>
+        <p><a href="stats.html">📊 Статистика библиотеки</a></p>
+        <p class="footer-note">Посетителям рекомендуется не открывать книги без разрешения. Библиотека не несёт ответственности за утраченные сны, изменённые судьбы и внезапные воспоминания о прошлых жизнях.</p>
+    </footer>
+
+    <!-- Подключение данных и логики -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

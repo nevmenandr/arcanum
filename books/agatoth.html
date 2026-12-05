@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Вздох Агатота: Наука Тёмной Поэзии» — Библиотека Запретных Знаний</title>
+    <link rel="stylesheet" href="../styles.css">
+
+    <!-- ============================================================
+         ЛОКАЛЬНЫЕ СТИЛИ: гриф запрета и клетка
+         ============================================================ -->
+    <style>
+        /* --- Гриф запрета в шапке --- */
+        .forbidden-stamp {
+            display: inline-block;
+            margin: 0 auto 25px;
+            padding: 12px 24px;
+            border: 2px solid #a33;
+            border-radius: 4px;
+            color: #ff9b9b;
+            background: rgba(160, 40, 40, 0.12);
+            font-size: 0.95em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transform: rotate(-1.5deg);
+            box-shadow: 0 0 25px rgba(160, 40, 40, 0.25);
+        }
+
+        .book-page-header h1 {
+            color: #d48a37;
+            text-shadow: 0 0 18px rgba(200, 80, 40, 0.45);
+        }
+
+        .book-page-cover {
+            border-color: #a33;
+            background: linear-gradient(135deg, #241a1a, #14101c);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+
+        /* --- Клетка поверх содержимого --- */
+        .cage-wrapper {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .cage-bars {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(10, 10, 14, 0.95) 0px,
+                    rgba(10, 10, 14, 0.95) 10px,
+                    rgba(70, 70, 85, 0.35) 10px,
+                    rgba(70, 70, 85, 0.35) 13px,
+                    transparent 13px,
+                    transparent 74px
+                ),
+                linear-gradient(
+                    to bottom,
+                    rgba(10, 10, 14, 0.55),
+                    rgba(10, 10, 14, 0.35) 30%,
+                    rgba(10, 10, 14, 0.75)
+                );
+            border: 3px solid #3a3a44;
+            border-radius: 6px;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .cage-wrapper.open .cage-bars {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        .caged-content {
+            filter: blur(5px) brightness(0.5);
+            transition: filter 0.8s ease;
+            user-select: none;
+        }
+
+        .cage-wrapper.open .caged-content {
+            filter: none;
+            user-select: auto;
+        }
+
+        /* --- Панель с кнопкой поднятия решётки --- */
+        .cage-controls {
+            text-align: center;
+            padding: 25px 20px;
+            margin: 20px 0;
+            border: 1px dashed #a33;
+            border-radius: 6px;
+            background: rgba(160, 40, 40, 0.06);
+        }
+
+        .cage-controls p {
+            color: var(--text-dim);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .cage-btn {
+            font-family: inherit;
+            font-size: 1em;
+            padding: 12px 28px;
+            cursor: pointer;
+            color: #ff9b9b;
+            background: rgba(160, 40, 40, 0.15);
+            border: 1px solid #a33;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .cage-btn:hover {
+            background: rgba(160, 40, 40, 0.3);
+            box-shadow: 0 0 20px rgba(160, 40, 40, 0.35);
+        }
+
+        /* --- Мета-блоки --- */
+        .book-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0 40px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        .meta-block h3 {
+            color: var(--purple);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .meta-block p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+        .meta-list { font-size: 0.95em; }
+        .meta-list dt {
+            color: var(--text-faint);
+            font-weight: normal;
+            margin-top: 8px;
+        }
+        .meta-list dd {
+            color: var(--text);
+            margin-left: 0;
+            padding-left: 10px;
+        }
+        .meta-block .languages-list { list-style: none; padding: 0; }
+        .meta-block .languages-list li {
+            padding: 4px 0;
+            border-bottom: 1px solid #3a3a4a;
+            font-size: 0.95em;
+        }
+        .meta-block .languages-list li:last-child { border-bottom: none; }
+
+        /* --- Печать допуска: отсутствует --- */
+        .seal-absent {
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            border: 2px dashed #a33;
+            border-radius: 6px;
+            color: #ff9b9b;
+            background: rgba(160, 40, 40, 0.07);
+            font-style: italic;
+        }
+        .seal-absent strong {
+            display: block;
+            font-size: 1.15em;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-style: normal;
+        }
+
+        /* --- Дрожащая строка послесловия --- */
+        .scribe-loop {
+            font-family: 'Courier New', monospace;
+            color: #ff9b9b;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-page">
+
+        <a href="../index.html" class="back-link">← Вернуться в каталог</a>
+
+        <!-- ============================================================
+             ШАПКА КНИГИ
+             ============================================================ -->
+        <header class="book-page-header">
+
+            <div class="forbidden-stamp">
+                ⛔ Не выдаётся · Хранится в клетке · Читать запрещено
+            </div>
+
+            <h1>«Вздох Агатота: Наука Тёмной Поэзии»</h1>
+            <p class="book-subtitle">
+                Трактат чернокнижника Даркхолда, написанный при содействии артефакта Глаз Агамота
+            </p>
+
+            <div class="book-page-cover">
+                <span>👁</span>
+            </div>
+
+        </header>
+
+        <!-- ============================================================
+             МЕТА-ИНФОРМАЦИЯ
+             ============================================================ -->
+        <section class="book-meta">
+
+            <div class="meta-block">
+                <h3>📜 Сведения</h3>
+                <dl class="meta-list">
+                    <dt>Автор</dt>
+                    <dd>Даркхолд (заявлен на корешке; почерк не принадлежит человеку)</dd>
+
+                    <dt>Содействующий артефакт</dt>
+                    <dd>Глаз Агамота — открыт на момент описи</dd>
+
+                    <dt>Год создания</dt>
+                    <dd>не установлен; вопрос об изъятии тома рассматривается Советом с 1913 года</dd>
+
+                    <dt>Место создания</dt>
+                    <dd>не указано; переписчик отказался назвать</dd>
+
+                    <dt>Язык оригинала</dt>
+                    <dd>тёмное наречие; латинская передача — частичная</dd>
+
+                    <dt>Объём</dt>
+                    <dd>30 глав, 5 приложений, послесловие переписчика</dd>
+
+                    <dt>Название на корешке</dt>
+                    <dd>выжжено; читается только на ощупь</dd>
+                </dl>
+            </div>
+
+            <div class="meta-block">
+                <h3>⚠️ Условия хранения и выдачи</h3>
+                <p><strong>Не выдаётся ни при каких условиях.</strong> Хранится в клетке — железной, не серебряной: серебро артефакт узнаёт.</p>
+                <p>Читать запрещено. Оглавление приводится исключительно для описи.</p>
+                <p>🌊 Нельзя переносить через водоёмы (см. главу 28).</p>
+                <p>🐕 Нельзя читать в присутствии охотничьих собак (см. главу 29).</p>
+                <p>Вслух не произносится никогда — ни целиком, ни отдельными строками (см. главу 27).</p>
+            </div>
+
+            <div class="meta-block">
+                <h3>☠️ Уровень опасности</h3>
+                <p><strong>Катастрофический. Единственный том каталога с этой отметкой.</strong></p>
+                <p>Побочные эффекты: чернила продолжают двигаться после закрытия книги; ощущение, что за читателем наблюдают с обратной стороны земли; сны о мостах за час до их обрушения.</p>
+                <p>Требуемый уровень: не предусмотрен. Уровень не помогает.</p>
+            </div>
+
+            <div class="meta-block">
+                <h3>🏛️ Местоположение в библиотеке</h3>
+                <p>Нижний ярус, клетка №3. Ключ у старшего хранителя, дубликат — у Совета, третий ключ утрачен в 1913 году.</p>
+                <p>Опись свидетелей диктовки — Приложение Д; все имена вычеркнуты, вычеркивание произведено не рукой библиотекаря.</p>
+            </div>
+
+            <div class="meta-block">
+                <h3>🌐 Названия на магических языках</h3>
+                <ul class="languages-list">
+                    <li><span class="language-name">Латынь:</span> Suspirium Agatothi: Scientia Poesis Tenebrarum</li>
+                    <li><span class="language-name">Энохианский:</span> AGATOTH, DARQHOLD, AGAMOTTO</li>
+                    <li><span class="language-name">Тёмное наречие:</span> ⸸⟊⸸ ⟊ ⸸⟊⟊⸸</li>
+                    <li><span class="language-name">Язык Алхимиков:</span> 🜃🜄 ≡ ☿⚗ ⟊ 🜚</li>
+                    <li><span class="language-name">Язык Безмолвия:</span> ∅ — произнесение эквивалентно прочтению</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+             ПРЕДУПРЕЖДЕНИЕ ПЕРЕПИСЧИКА
+             ============================================================ -->
+        <article class="book-text">
+
+            <div class="warning">
+                ⚠ <strong>ПРЕДУПРЕЖДЕНИЕ ПЕРЕПИСЧИКА:</strong> трактат написан не рукой Даркхолда, а «под диктовку»:
+                чернила на страницах двигаются, пока Глаз Агамота открыт. Переписывать разрешено только закрыв
+                артефакт; нарушившие это правило не оставили записей.
+            </div>
+
+            <div class="epigraph">
+                «Тёмная поэзия не выбирается. Она узнаёт тебя раньше, чем ты узнаёшь её;
+                к моменту, когда ты берёшь перо, выбор уже сделан за тебя — и не тобой».
+                <span class="author">— Глава 1, первая строка (единственная, разрешённая к цитированию)</span>
+            </div>
+
+        </article>
+
+        <!-- ============================================================
+             КЛЕТКА: оглавление и текст под решёткой
+             ============================================================ -->
+        <div class="cage-controls">
+            <p>
+                Содержимое тома закрыто решёткой согласно постановлению Совета.
+                Библиотека не выдаёт этот трактат и не разрешает его чтение.
+                Поднятие решётки — действие читателя, а не хранителя.
+            </p>
+            <button class="cage-btn" id="cageBtn" type="button">
+                ⚿ Поднять решётку самовольно
+            </button>
+        </div>
+
+        <div class="cage-wrapper" id="cageWrapper">
+
+            <!-- Решётка -->
+            <div class="cage-bars" aria-hidden="true"></div>
+
+            <!-- Закрытое содержимое -->
+            <div class="caged-content">
+
+                <!-- ---------- ОГЛАВЛЕНИЕ ---------- -->
+                <nav class="toc">
+                    <h2>📜 Оглавление</h2>
+                    <ul>
+                        <li class="part">Предупреждение переписчика</li>
+
+                        <li class="part">Часть I. Приготовление чернокнижника</li>
+                        <li class="chapter">Глава 1. О том, кто может писать тёмную поэзию, и почему это не выбор</li>
+                        <li class="chapter">Глава 2. Глаз Агамота: устройство артефакта, правила обращения и цена взгляда</li>
+                        <li class="chapter">Глава 3. Чернила из сажи и крови: приготовление и запреты</li>
+                        <li class="chapter">Глава 4. Выбор места: почему нельзя писать там, где спишь</li>
+                        <li class="chapter">Глава 5. О свидетелях: сколько человек может присутствовать и что с ними делать потом</li>
+
+                        <li class="part">Часть II. Теория тёмного стиха</li>
+                        <li class="chapter">Глава 6. Рифма-замок: как скрепить слово так, чтобы оно не отменилось</li>
+                        <li class="chapter">Глава 7. Ритм-молот: размеры, вызывающие обвалы</li>
+                        <li class="subchapter">Ямб, хорей, дактиль и их тёмные соответствия</li>
+                        <li class="chapter">Глава 8. Строфа-сосуд: замкнутость формы как условие удержания бедствия</li>
+                        <li class="chapter">Глава 9. Тропы-орудия: метафора-кража, метонимия-рычаг, оксюморон-разрыв</li>
+                        <li class="chapter">Глава 10. Имя в тёмном стихе: почему нельзя называть место, которое хочешь разрушить</li>
+                        <li class="subchapter">…и как называть, если очень нужно</li>
+                        <li class="chapter">Глава 11. Отрицание-призыв: как «не» усиливает вызванное</li>
+                        <li class="chapter">Глава 12. Рефрен-закрепление: сколько раз повторять, чтобы сработало</li>
+
+                        <li class="part">Часть III. Практика: вызов катаклизмов</li>
+                        <li class="chapter">Глава 13. Вызов обрушения: мосты, башни, колокольни</li>
+                        <li class="chapter">Глава 14. Вызов потопа: реки, моря, дожди</li>
+                        <li class="chapter">Глава 15. Вызов пожара: сушь, ветер, искра</li>
+                        <li class="chapter">Глава 16. Вызов землетрясения: сдвиг, провал, трещина</li>
+                        <li class="chapter">Глава 17. Вызов мора: болезни, эпидемии, «стеклянная хворь»</li>
+                        <li class="chapter">Глава 18. Вызов шторма и гибели судов</li>
+                        <li class="chapter">Глава 19. Вызов лавины, селя и камнепада</li>
+                        <li class="chapter">Глава 20. Отзвук на антиподах: почему бедствие возникает на другой стороне земли</li>
+                        <li class="subchapter">Морген-эффект</li>
+
+                        <li class="part">Часть IV. Закрепление и отмена</li>
+                        <li class="chapter">Глава 21. Как закрепить вызванное, чтобы оно не вернулось к автору</li>
+                        <li class="chapter">Глава 22. Как отменить тёмный стих, если он уже написан</li>
+                        <li class="subchapter">Формула Шарипутры</li>
+                        <li class="chapter">Глава 23. Что делать, если стихотворение сбывается быстрее, чем ты дописал</li>
+                        <li class="chapter">Глава 24. Цена: что забирает Глаз Агамота за каждый вызванный катаклизм</li>
+
+                        <li class="part">Часть V. Предостережения</li>
+                        <li class="chapter">Глава 25. Двенадцать тёмных поэтов, которые не остановились</li>
+                        <li class="chapter">Глава 26. Признаки того, что твой стих уже работает</li>
+                        <li class="chapter">Глава 27. Почему трактат нельзя читать вслух</li>
+                        <li class="chapter">Глава 28. Почему трактат нельзя переносить через водоёмы</li>
+                        <li class="chapter">Глава 29. Почему трактат нельзя читать в присутствии охотничьих собак</li>
+                        <li class="chapter">Глава 30. О том, что Глаз Агамота не закрывается до конца</li>
+
+                        <li class="part">Приложения</li>
+                        <li class="chapter">Приложение А. Таблица соответствий: размер стиха — стихия — тип бедствия — астрологический знак</li>
+                        <li class="chapter">Приложение Б. Список мест, названных в тёмных стихах Даркхолда (все они уже разрушены)</li>
+                        <li class="chapter">Приложение В. Формула обезвреживания случайно сложившегося заклинания</li>
+                        <li class="chapter">Приложение Г. Реестр обрушений мостов по годам и странам</li>
+                        <li class="chapter">Приложение Д. Опись свидетелей диктовки (все имена вычеркнуты)</li>
+
+                        <li class="part">Послесловие переписчика</li>
+                    </ul>
+                </nav>
+
+                <!-- ---------- ТЕКСТ ---------- -->
+                <article class="book-text">
+
+                    <h2>Послесловие переписчика</h2>
+
+                    <p>
+                        Ниже приводится всё, что осталось от последней записи переписчика.
+                        Почерк к четвёртой строке перестаёт быть его почерком.
+                    </p>
+
+                    <blockquote class="scribe-loop">
+                        «Я закрыл Глаз. Я закрыл Глаз. Я закрыл Глаз.<br>
+                        На четвёртый раз он открылся сам».
+                    </blockquote>
+
+                    <div class="warning">
+                        ⚠ <strong>ОТМЕТКА ХРАНИТЕЛЯ:</strong> с 1913 года Совет рассматривает вопрос о полном изъятии
+                        тома из каталога. За это время подано одиннадцать прошений о выдаче.
+                        Все одиннадцать заявителей withdrew прош自行тельно — формулировка сохранена в описи без правок,
+                        поскольку исправить её оказалось невозможно.
+                    </div>
+
+                    <!-- ---------- ПЕЧАТЬ ДОПУСКА ---------- -->
+                    <div class="seal-absent">
+                        <strong>🔏 Печать допуска отсутствует</strong>
+                        Трактат не выдаётся; хранится в клетке; читать запрещено.<br>
+                        Совет библиотеки рассматривает вопрос о полном изъятии тома из каталога с 1913 года.
+                    </div>
+
+                </article>
+
+            </div><!-- /.caged-content -->
+        </div><!-- /.cage-wrapper -->
+
+        <!-- ============================================================
+             ПОДВАЛ СТРАНИЦЫ
+             ============================================================ -->
+        <footer class="site-footer" style="margin-top: 60px;">
+            <p><a href="../index.html" class="back-link">← Вернуться в каталог</a></p>
+            <p class="footer-note">
+                © Хранители Библиотеки. Решётка поднята читателем. Библиотека об этом не уведомлена.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================
+         СКРИПТ: поднятие решётки
+         ============================================================ -->
+    <script>
+    (function () {
+        'use strict';
+
+        const wrapper = document.getElementById('cageWrapper');
+        const btn     = document.getElementById('cageBtn');
+        let opened    = false;
+
+        btn.addEventListener('click', function () {
+            opened = !opened;
+            wrapper.classList.toggle('open', opened);
+
+            btn.textContent = opened
+                ? '⚿ Опустить решётку и сделать вид, что не читал'
+                : '⚿ Поднять решётку самовольно';
+
+            if (opened) {
+                // Плавная прокрутка к содержимому после снятия решётки
+                setTimeout(function () {
+                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 400);
+            }
+        });
+    })();
+    </script>
+
+</body>
+</html>

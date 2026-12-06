@@ -1,0 +1,1325 @@
+<!doctype html>
+<!-- books/osteomantia.html — Библиотека Запретных Знаний · Раздел III · том id 14 -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Остеомантия: Гадание на Птичьих Костях» — Библиотека Запретных Знаний</title>
+<meta name="description" content="Osteomantia: Divinatio per Ossibus Avium. Читается с костью в руке. Кости должны быть собраны лично читателем. Хранится в мешочке из птичьей кожи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   ПАЛИТРА: костяная слоновость, мозг и охра, кровь на изломе,
+   вороний отлив, шаманская бирюза, ржавчина, пепел
+   ========================================================== */
+:root{
+  --ossuary:#0a0806; --ossuary-2:#14100c; --surface:#1c1712; --surface-2:#251e17;
+  --bone:#ece4d2; --bone-dim:#b6ac95; --muted:#8a9184;
+  --marrow:#d9a441; --marrow-bright:#f2cd7c; --ochre:#8a6a2f;
+  --blood:#b4243a; --blood-bright:#e0435a;
+  --crow:#6f7fd8; --jade:#35c2b0; --rust:#a4552a;
+  --plate:#e9e0c8; --plate-2:#dbd0b2; --ink:#2c2618; --ink-dim:#5e5741;
+  --line:rgba(217,164,65,.24); --line-cool:rgba(111,127,216,.28);
+  --nav-h:58px; --chip-h:44px;
+  --font-display:"Cormorant Garamond","PT Serif",Georgia,serif;
+  --font-body:"PT Serif",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono","Segoe UI Symbol","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ossuary);color:var(--bone);font-family:var(--font-body);font-size:17px;line-height:1.78;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased}
+*{scrollbar-width:thin;scrollbar-color:var(--ochre) var(--ossuary-2)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ossuary-2);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--marrow),var(--rust));border:2px solid var(--ossuary-2);border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--marrow-bright),var(--blood-bright))}
+
+/* ---------- фон ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-mesh{position:absolute;inset:-10%;
+  background:
+    radial-gradient(50% 40% at 12% 6%, rgba(217,164,65,.22), transparent 62%),
+    radial-gradient(44% 36% at 88% 14%, rgba(111,127,216,.16), transparent 64%),
+    radial-gradient(60% 48% at 70% 92%, rgba(180,36,58,.14), transparent 66%),
+    radial-gradient(42% 36% at 26% 74%, rgba(53,194,176,.11), transparent 68%),
+    linear-gradient(168deg,#0a0806,#14100c 48%,#1c1712);
+  animation:mesh 44s ease-in-out infinite alternate}
+@keyframes mesh{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-2%,1.6%,0) scale(1.06)}}
+.bg-grain{position:absolute;inset:0;opacity:.3;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.bg-vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 38%, transparent 44%, rgba(0,0,0,.62))}
+.dust{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--bone);opacity:.14;animation:drift linear infinite}
+@keyframes drift{0%{transform:translate3d(0,110vh,0) scale(.6);opacity:0}14%{opacity:.26}86%{opacity:.18}100%{transform:translate3d(22px,-12vh,0) scale(1.1);opacity:0}}
+
+/* ---------- навигация ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav{position:sticky;top:0;z-index:40;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(10,8,6,.97),rgba(20,16,12,.9));border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--marrow-bright);font-family:var(--font-display);
+  font-size:1.02rem;padding:6px 13px;border:1px solid var(--line);border-radius:2px;transition:.22s;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(217,164,65,.1),transparent)}
+.nav-back:hover{background:linear-gradient(180deg,rgba(217,164,65,.24),rgba(164,85,42,.14));transform:translateX(-3px);box-shadow:0 0 22px -8px var(--marrow)}
+.nav-sig{font-family:var(--font-mono);color:var(--jade);letter-spacing:.16em;text-shadow:0 0 14px rgba(53,194,176,.55)}
+.nav-title{flex:1;min-width:0;font-family:var(--font-display);font-size:1.02rem;color:var(--bone-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-title b{color:var(--bone);font-weight:600}
+.nav-tag{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marrow-bright);
+  border:1px solid var(--line);background:rgba(217,164,65,.12);padding:5px 10px;border-radius:2px;white-space:nowrap}
+@media (max-width:860px){.nav-title,.nav-tag{display:none}}
+.chips{position:sticky;top:var(--nav-h);z-index:39;height:var(--chip-h);display:flex;align-items:center;gap:6px;padding:0 14px;overflow-x:auto;
+  background:linear-gradient(180deg,rgba(28,23,18,.95),rgba(20,16,12,.86));border-bottom:1px solid var(--line-cool);backdrop-filter:blur(10px)}
+.chip{flex:0 0 auto;text-decoration:none;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bone-dim);padding:6px 11px;border:1px solid transparent;border-radius:2px;transition:.2s}
+.chip:hover{color:var(--marrow-bright);border-color:var(--line)}
+.chip.active{color:#14100c;background:linear-gradient(120deg,var(--marrow),var(--bone));font-weight:700}
+
+/* ---------- каркас ---------- */
+.page{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 22px 80px}
+section{scroll-margin-top:calc(var(--nav-h) + var(--chip-h) + 18px)}
+.head{display:flex;align-items:baseline;gap:14px;margin:60px 0 20px;flex-wrap:wrap}
+.head i{font-family:var(--font-mono);font-style:normal;font-size:.7rem;color:var(--marrow);letter-spacing:.22em}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2.3rem);margin:0;line-height:1.2;text-shadow:0 0 26px rgba(217,164,65,.28)}
+.rule{flex:1;height:1px;min-width:36px;background:linear-gradient(90deg,var(--line),transparent)}
+h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 10px;color:var(--marrow-bright)}
+h4{font-family:var(--font-display);font-size:1.08rem;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--jade)}
+.lead{font-size:1.14rem;color:var(--bone-dim);font-style:italic}
+.panel{position:relative;background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:3px;
+  padding:24px 26px;box-shadow:0 26px 66px -30px #000, inset 0 1px 0 rgba(217,164,65,.06)}
+.panel::before{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid rgba(217,164,65,.14);
+  clip-path:polygon(0 0,24px 0,24px 1px,1px 1px,1px 24px,0 24px,0 100%,24px 100%,24px calc(100% - 1px),1px calc(100% - 1px),1px calc(100% - 24px),0 calc(100% - 24px),
+   100% 0,calc(100% - 24px) 0,calc(100% - 24px) 1px,calc(100% - 1px) 1px,calc(100% - 1px) 24px,100% 24px,
+   100% 100%,calc(100% - 24px) 100%,calc(100% - 24px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 24px),100% calc(100% - 24px))}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.orn{text-align:center;color:var(--ochre);font-family:var(--font-mono);letter-spacing:.6em;margin:34px 0;font-size:.8rem;opacity:.85}
+
+/* ---------- герой ---------- */
+.hero{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:42px;align-items:center;padding:42px 0 6px}
+@media (max-width:940px){.hero{grid-template-columns:1fr;gap:28px;padding-top:24px}}
+.cover{position:relative}
+.cover-in{position:relative;aspect-ratio:3/4;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+  background:linear-gradient(160deg,#2a1c12,#120c08);
+  box-shadow:0 40px 78px -34px #000, 0 0 62px -20px rgba(217,164,65,.65);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cover:hover .cover-in{transform:translateY(-5px) rotate(-.5deg)}
+.cover-in img{display:block;width:100%;height:100%;object-fit:cover}
+.cover-in svg.fb{display:none;width:100%;height:100%}
+.cover-in.fallback img{display:none}
+.cover-in.fallback svg.fb{display:block}
+.cover-link{position:absolute;left:12px;bottom:12px;z-index:4;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--marrow-bright);background:rgba(10,8,6,.82);border:1px solid var(--line);padding:7px 10px;border-radius:2px}
+.cover-link:hover{background:var(--marrow);color:#14100c}
+.cover-cap{margin-top:12px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;color:var(--muted);text-align:center;text-transform:uppercase}
+.pouch{position:absolute;right:-14px;bottom:-10px;z-index:4;width:88px;height:88px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.7))}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--marrow-bright);border:1px solid var(--line);background:rgba(217,164,65,.09);padding:6px 12px;border-radius:2px}
+h1{font-family:var(--font-display);font-weight:700;line-height:1.07;margin:16px 0 10px;font-size:clamp(2.1rem,5.4vw,3.4rem);
+  background:linear-gradient(100deg,var(--bone) 8%,var(--marrow-bright) 48%,var(--blood-bright) 98%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(217,164,65,.32))}
+.hero-lat{font-family:var(--font-display);font-size:1.22rem;color:var(--marrow-bright);letter-spacing:.05em;margin-top:4px}
+.hero-sub{font-size:1.14rem;color:var(--bone-dim);font-style:italic;max-width:54ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.07em;padding:6px 10px;border-radius:2px;border:1px solid var(--line);color:var(--bone-dim);background:rgba(255,255,255,.03)}
+.tag.d{border-color:rgba(224,67,90,.5);color:var(--blood-bright);background:rgba(180,36,58,.13)}
+.tag.j{border-color:rgba(53,194,176,.45);color:var(--jade);background:rgba(53,194,176,.1)}
+.tag.c{border-color:var(--line-cool);color:var(--crow);background:rgba(111,127,216,.12)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:12px 17px;border-radius:2px;border:1px solid var(--line);color:var(--bone);
+  background:linear-gradient(180deg,rgba(217,164,65,.13),rgba(164,85,42,.07));transition:.22s}
+.btn:hover{transform:translateY(-2px);color:var(--marrow-bright);border-color:var(--marrow);box-shadow:0 12px 26px -16px var(--marrow)}
+.btn.p{background:linear-gradient(120deg,var(--rust),var(--marrow));color:#14100c;border-color:transparent;font-weight:700}
+.btn.p:hover{color:#14100c;box-shadow:0 14px 30px -14px var(--marrow-bright)}
+.stamp{position:absolute;right:-4px;top:18px;z-index:5;transform:rotate(-11deg);font-family:var(--font-mono);font-weight:700;font-size:.7rem;letter-spacing:.14em;
+  color:var(--blood-bright);border:2px solid var(--blood-bright);border-radius:3px;padding:8px 11px;text-align:center;line-height:1.35;
+  background:rgba(180,36,58,.12);box-shadow:inset 0 0 0 3px rgba(180,36,58,.1)}
+@media (max-width:940px){.stamp{right:4px;top:4px;font-size:.6rem}}
+
+/* ---------- предупреждения ---------- */
+.alert{border-left:3px solid var(--marrow);background:linear-gradient(90deg,rgba(217,164,65,.12),transparent);padding:17px 21px;border-radius:2px;margin:18px 0}
+.alert.d{border-left-color:var(--blood-bright);background:linear-gradient(90deg,rgba(180,36,58,.15),transparent)}
+.alert.i{border-left-color:var(--jade);background:linear-gradient(90deg,rgba(53,194,176,.1),transparent)}
+.alert b.t{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--marrow);margin-bottom:7px}
+.alert.d b.t{color:var(--blood-bright)}
+.alert.i b.t{color:var(--jade)}
+
+/* ---------- кость в руке (чистый CSS) ---------- */
+.holdbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:1px dashed var(--line);border-radius:3px;
+  background:linear-gradient(90deg,rgba(236,228,210,.07),transparent);margin:18px 0}
+.holdbar label{cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone)}
+.hsw{width:46px;height:23px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.08);position:relative;transition:.25s;flex:0 0 auto}
+.hsw::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:.25s}
+#held:checked ~ .page .hsw{background:linear-gradient(90deg,var(--rust),var(--marrow));border-color:transparent}
+#held:checked ~ .page .hsw::after{left:25px;background:var(--bone);box-shadow:0 0 10px var(--marrow)}
+#held:focus-visible ~ .page .hsw{outline:2px solid var(--marrow-bright);outline-offset:3px}
+.hstate{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blood-bright)}
+.hstate::after{content:"кость отложена"}
+#held:checked ~ .page .hstate{color:var(--jade)}
+#held:checked ~ .page .hstate::after{content:"кость в руке"}
+.marrow{transition:filter .4s,opacity .4s}
+#held:not(:checked) ~ .page .marrow{filter:blur(5px);opacity:.45;user-select:none}
+.mhint{display:none;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--marrow-bright);margin-top:6px}
+#held:not(:checked) ~ .page .mhint{display:block}
+
+/* ---------- гадательный стол (чистый CSS) ---------- */
+.bonerow{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 6px}
+.boneopt{cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;
+  padding:11px 15px;border-radius:2px;border:1px solid var(--line);color:var(--bone-dim);background:rgba(255,255,255,.03);transition:.22s}
+.boneopt em{font-style:normal;color:var(--jade);font-size:.9rem}
+.boneopt:hover{border-color:var(--marrow);color:var(--marrow-bright);transform:translateY(-2px)}
+#b1:checked ~ .page .boneopt[for="b1"],#b2:checked ~ .page .boneopt[for="b2"],#b3:checked ~ .page .boneopt[for="b3"],
+#b4:checked ~ .page .boneopt[for="b4"],#b5:checked ~ .page .boneopt[for="b5"],#b6:checked ~ .page .boneopt[for="b6"]{
+  background:linear-gradient(120deg,var(--rust),var(--marrow));color:#14100c;border-color:transparent;font-weight:700;
+  box-shadow:0 0 26px -10px var(--marrow-bright)}
+#b1:checked ~ .page .boneopt[for="b1"] em,#b2:checked ~ .page .boneopt[for="b2"] em,#b3:checked ~ .page .boneopt[for="b3"] em,
+#b4:checked ~ .page .boneopt[for="b4"] em,#b5:checked ~ .page .boneopt[for="b5"] em,#b6:checked ~ .page .boneopt[for="b6"] em{color:#14100c}
+#b1:focus-visible ~ .page .boneopt[for="b1"],#b2:focus-visible ~ .page .boneopt[for="b2"],#b3:focus-visible ~ .page .boneopt[for="b3"],
+#b4:focus-visible ~ .page .boneopt[for="b4"],#b5:focus-visible ~ .page .boneopt[for="b5"],#b6:focus-visible ~ .page .boneopt[for="b6"]{
+  outline:2px solid var(--marrow-bright);outline-offset:3px}
+.cast-none{margin-top:18px;padding:26px 22px;border:1px dashed var(--line);border-radius:3px;text-align:center;color:var(--bone-dim);font-style:italic}
+#b1:checked ~ .page .cast-none,#b2:checked ~ .page .cast-none,#b3:checked ~ .page .cast-none,
+#b4:checked ~ .page .cast-none,#b5:checked ~ .page .cast-none,#b6:checked ~ .page .cast-none{display:none}
+.cast{display:none;grid-template-columns:260px 1fr;gap:26px;margin-top:20px;align-items:start}
+@media (max-width:820px){.cast{grid-template-columns:1fr}}
+#b1:checked ~ .page .cast-1,#b2:checked ~ .page .cast-2,#b3:checked ~ .page .cast-3,
+#b4:checked ~ .page .cast-4,#b5:checked ~ .page .cast-5,#b6:checked ~ .page .cast-6{display:grid;animation:castIn .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes castIn{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}to{opacity:1;transform:none}}
+.plate{position:relative;color:var(--ink);border:1px solid rgba(90,80,50,.5);border-radius:2px;padding:16px 16px 12px;
+  background:
+    radial-gradient(60% 40% at 82% 10%, rgba(180,160,110,.35), transparent 60%),
+    linear-gradient(168deg,var(--plate),var(--plate-2));
+  box-shadow:0 24px 50px -26px #000, inset 0 0 40px rgba(120,100,60,.22)}
+.plate .tp{position:absolute;width:70px;height:20px;background:linear-gradient(180deg,rgba(255,252,235,.6),rgba(214,204,170,.42));
+  border-left:1px dashed rgba(0,0,0,.14);border-right:1px dashed rgba(0,0,0,.14);left:-16px;top:12px;transform:rotate(-40deg)}
+.plate svg.bone{display:block;width:100%;height:250px}
+.plate .scale{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.55rem;color:#6a6340;letter-spacing:.14em;margin-top:4px}
+.plate .scale span{flex:1;height:1px;background:repeating-linear-gradient(90deg,#6a6340,#6a6340 4px,transparent 4px,transparent 8px)}
+.crack{stroke:#8e1220;stroke-width:2;fill:none;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:crackDraw 1.3s ease forwards}
+.crack.c2{animation-delay:.25s}.crack.c3{animation-delay:.5s}
+@keyframes crackDraw{to{stroke-dashoffset:0}}
+.cast-body h3{margin-bottom:4px}
+.cast-lat{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.trigrams{font-family:var(--font-mono);font-size:1.9rem;letter-spacing:.24em;color:var(--jade);text-shadow:0 0 18px rgba(53,194,176,.45);margin-bottom:12px}
+.cast dl{display:grid;grid-template-columns:minmax(110px,150px) 1fr;margin:0}
+.cast dt{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--marrow);padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+.cast dd{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:.98rem}
+.cast dt:first-of-type,.cast dd:first-of-type{border-top:none}
+@media (max-width:560px){.cast dl{grid-template-columns:1fr}.cast dd{border-top:none;padding-top:0}}
+.verdict{margin-top:14px;padding:13px 16px;border-left:2px solid var(--crow);background:linear-gradient(90deg,rgba(111,127,216,.12),transparent);
+  font-size:.95rem;color:var(--bone-dim);font-style:italic}
+.verdict b{display:block;font-style:normal;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crow);margin-bottom:6px}
+
+/* ---------- сведения / условия / таблица ---------- */
+.dl{display:grid;grid-template-columns:minmax(140px,215px) 1fr}
+.dl dt{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--marrow);padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+.dl dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.dl dt:first-of-type,.dl dd:first-of-type{border-top:none}
+@media (max-width:640px){.dl{grid-template-columns:1fr}.dl dd{border-top:none;padding-top:0}}
+.cond{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.cond li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.02)}
+.langs .row{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px dashed var(--line);flex-wrap:wrap}
+.langs .row:first-child{border-top:none}
+.langs .n{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--marrow);min-width:180px}
+.langs .v{font-size:1.1rem}
+.langs .v.g{font-family:var(--font-mono);color:var(--jade);letter-spacing:.2em;text-shadow:0 0 14px rgba(53,194,176,.5)}
+.langs .v.han{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:1.35rem;color:var(--marrow-bright)}
+.tbl-wrap{overflow-x:auto}
+table.reg{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
+table.reg th{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--marrow);text-align:left;
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.reg td{padding:11px 12px;border-bottom:1px dashed var(--line);vertical-align:top}
+table.reg .tri{font-family:var(--font-mono);color:var(--jade);font-size:1.05rem;letter-spacing:.12em;white-space:nowrap}
+.st{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;border:1px solid;white-space:nowrap}
+.st.a{color:var(--jade);border-color:rgba(53,194,176,.45);background:rgba(53,194,176,.1)}
+.st.b{color:var(--marrow-bright);border-color:var(--line);background:rgba(217,164,65,.1)}
+.st.c{color:var(--blood-bright);border-color:rgba(224,67,90,.45);background:rgba(180,36,58,.1)}
+
+/* ---------- оглавление ---------- */
+details.acc{border:1px solid var(--line);border-radius:2px;margin-bottom:10px;background:rgba(255,255,255,.02);overflow:hidden}
+details.acc>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:1.12rem;transition:.2s}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"☰";font-family:var(--font-mono);color:var(--jade);font-size:.9rem;transition:.3s}
+details.acc[open]>summary::before{transform:rotate(90deg);color:var(--marrow-bright)}
+details.acc>summary:hover{background:rgba(217,164,65,.08);color:var(--marrow-bright)}
+details.acc[open]>summary{background:rgba(164,85,42,.12);border-bottom:1px solid var(--line)}
+.acc-b{padding:15px 20px 17px}
+.arts{list-style:none;margin:0;padding:0;columns:2;column-gap:26px}
+@media (max-width:760px){.arts{columns:1}}
+.arts li{padding:4px 0;font-size:.96rem;color:var(--bone-dim);break-inside:avoid}
+.arts b{color:var(--marrow);font-family:var(--font-mono);font-size:.72rem;margin-right:8px}
+.cnt{margin-left:auto;font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.1em}
+
+/* ---------- передачи ---------- */
+.langcard{margin-bottom:20px}
+.lang-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.lang-head h3{margin:0}
+.flag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:2px}
+.lat-text{font-family:var(--font-display);font-size:1.22rem;line-height:1.85}
+.lat-text .a{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.16em;color:var(--marrow);margin-bottom:3px}
+.han{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:1.16rem;line-height:2.15;letter-spacing:.05em}
+.han p{margin-bottom:15px}
+#hanmode:checked ~ .page .han{writing-mode:vertical-rl;text-orientation:upright;height:390px;overflow-x:auto;overflow-y:hidden;
+  line-height:2.3;letter-spacing:.14em;padding:14px 6px;background:linear-gradient(90deg,rgba(217,164,65,.05),transparent)}
+#hanmode:checked ~ .page .han p{margin:0 0 0 24px}
+@media (max-width:760px){#hanmode:checked ~ .page .han{height:310px}}
+.hanlab{cursor:pointer;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);
+  border:1px solid var(--line);padding:5px 9px;border-radius:2px;transition:.2s}
+.hanlab:hover{color:var(--marrow-bright);border-color:var(--marrow)}
+.hanlab::after{content:"записать вертикально"}
+#hanmode:checked ~ .page .hanlab::after{content:"развернуть горизонтально"}
+#hanmode:focus-visible ~ .page .hanlab{outline:2px solid var(--marrow-bright);outline-offset:3px}
+
+/* ---------- цитаты / комментарии / библиография ---------- */
+.cur{margin-top:15px;padding:13px 16px;border-left:2px solid var(--crow);background:linear-gradient(90deg,rgba(111,127,216,.1),transparent);
+  font-size:.95rem;color:var(--bone-dim);font-style:italic}
+.cur b{display:block;font-style:normal;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crow);margin-bottom:6px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.q{position:relative;padding:21px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:linear-gradient(165deg,var(--surface),var(--ossuary-2))}
+.q::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(53,194,176,.16),transparent 70%)}
+.q .l{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--marrow);margin-bottom:11px}
+.q .t{font-family:var(--font-mono);font-size:1.42rem;line-height:1.7;color:var(--jade);letter-spacing:.12em;word-break:break-word;text-shadow:0 0 16px rgba(53,194,176,.4)}
+.q .t.c{color:var(--crow);text-shadow:0 0 16px rgba(111,127,216,.55)}
+.q .t.b{color:var(--blood-bright);text-shadow:0 0 16px rgba(224,67,90,.5)}
+.q .t.m{color:var(--marrow-bright);text-shadow:0 0 16px rgba(217,164,65,.5)}
+.q .t.r{font-family:"Noto Sans Runic","Segoe UI Historic",serif;color:var(--bone);letter-spacing:.1em}
+.q .n{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted);font-style:italic}
+.copy{margin-top:12px;cursor:pointer;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;
+  border:1px solid var(--line);color:var(--bone-dim);padding:6px 10px;border-radius:2px;transition:.2s}
+.copy:hover{border-color:var(--jade);color:var(--jade);background:rgba(53,194,176,.1)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.person{padding:20px;border:1px solid var(--line);border-radius:3px;background:linear-gradient(180deg,var(--surface),var(--surface-2));transition:.25s}
+.person:hover{border-color:var(--marrow);transform:translateY(-3px);box-shadow:0 16px 30px -24px var(--marrow)}
+.person .top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.person .sig{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;
+  color:#14100c;background:linear-gradient(140deg,var(--bone),var(--marrow));box-shadow:0 0 18px -6px var(--marrow)}
+.person .who{font-family:var(--font-display);font-size:1.12rem;line-height:1.25}
+.person .inst{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.person p{font-size:.97rem;color:var(--bone-dim);margin:0}
+details.ref{border:1px solid var(--line);border-radius:2px;margin-bottom:10px;background:linear-gradient(180deg,var(--surface),var(--surface-2));transition:.24s}
+details.ref:hover{border-color:var(--marrow);box-shadow:-4px 0 0 0 var(--rust)}
+details.ref>summary{cursor:pointer;list-style:none;padding:15px 18px}
+details.ref>summary::-webkit-details-marker{display:none}
+.ref-a{font-family:var(--font-display);font-size:1.1rem;color:var(--marrow-bright)}
+.ref-t{font-size:.99rem}
+.ref-s{font-size:.9rem;color:var(--bone-dim);font-style:italic}
+.ref-m{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.07em;color:var(--muted)}
+.ref-m span{border:1px solid var(--line);padding:3px 7px;border-radius:2px}
+.ref-m .abs{color:var(--blood-bright);border-color:rgba(224,67,90,.4)}
+.ref-b{padding:2px 18px 18px;border-top:1px dashed var(--line)}
+.doi{font-family:var(--font-mono);font-size:.72rem;color:var(--jade);text-decoration:underline dotted}
+.doi:hover{color:var(--marrow-bright)}
+
+/* ---------- прочее ---------- */
+blockquote{margin:0 0 16px;padding:16px 20px;border-left:3px solid var(--blood);border-radius:2px;background:linear-gradient(90deg,rgba(180,36,58,.11),transparent);
+  font-family:var(--font-display);font-size:1.26rem;line-height:1.72}
+.glitch{border-bottom:1px dotted var(--blood-bright);color:var(--blood-bright);cursor:help;font-family:var(--font-mono);font-size:.9em}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px}
+.rel{display:block;text-decoration:none;padding:14px 16px;border:1px solid var(--line);border-radius:2px;color:var(--bone);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));transition:.22s}
+.rel:hover{border-color:var(--marrow);transform:translateY(-3px);box-shadow:0 14px 28px -22px var(--marrow-bright)}
+.rel small{display:block;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--marrow);margin-bottom:5px}
+.rel span{font-family:var(--font-display);font-size:1.06rem;line-height:1.3;display:block}
+.seal{text-align:center;padding:38px 22px;border:1px solid var(--line);border-radius:3px;
+  background:radial-gradient(70% 90% at 50% 0%,rgba(217,164,65,.16),transparent 70%),linear-gradient(180deg,var(--surface),var(--ossuary-2))}
+.seal svg{width:146px;height:146px;display:block;margin:0 auto 16px;filter:drop-shadow(0 0 24px rgba(217,164,65,.45))}
+.seal .txt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.13em;line-height:2;color:var(--bone-dim);text-transform:uppercase}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 8px;text-align:center;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;color:var(--muted);line-height:2}
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--marrow-bright);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.05ms!important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none}
+  .crack{stroke-dashoffset:0}
+}
+@media print{
+  .nav,.chips,.bg,.cover-link,.holdbar,.bonerow{display:none!important}
+  body{background:#fff;color:#111}
+  .panel,.q,.person,details.ref{background:#fff;border-color:#bbb;box-shadow:none}
+  h1{color:#111;-webkit-text-fill-color:#111}
+  .cast{display:grid!important;page-break-inside:avoid;margin-bottom:20px}
+  .cast-none{display:none!important}
+  .crack{stroke-dashoffset:0}
+  .page{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="held" class="vh" checked>
+<input type="checkbox" id="hanmode" class="vh">
+<input type="radio" name="os" id="b1" class="vh">
+<input type="radio" name="os" id="b2" class="vh">
+<input type="radio" name="os" id="b3" class="vh">
+<input type="radio" name="os" id="b4" class="vh">
+<input type="radio" name="os" id="b5" class="vh">
+<input type="radio" name="os" id="b6" class="vh">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-mesh"></div><div class="bg-grain"></div><div class="bg-vig"></div>
+  <span class="dust" style="left:7%;animation-duration:38s;animation-delay:-5s"></span>
+  <span class="dust" style="left:20%;animation-duration:50s;animation-delay:-19s;background:#d9a441"></span>
+  <span class="dust" style="left:33%;animation-duration:42s;animation-delay:-28s"></span>
+  <span class="dust" style="left:46%;animation-duration:55s;animation-delay:-10s;background:#6f7fd8"></span>
+  <span class="dust" style="left:59%;animation-duration:45s;animation-delay:-34s"></span>
+  <span class="dust" style="left:72%;animation-duration:52s;animation-delay:-15s;background:#35c2b0"></span>
+  <span class="dust" style="left:86%;animation-duration:40s;animation-delay:-23s"></span>
+</div>
+
+<header class="nav">
+  <a class="nav-back" href="../index.html">← В каталог</a>
+  <span class="nav-sig" aria-hidden="true">☰☱☲</span>
+  <span class="nav-title"><b>Остеомантия</b> · Раздел III · том XIV</span>
+  <span class="nav-tag">🦴 Кость в руке</span>
+</header>
+
+<nav class="chips" aria-label="Разделы страницы">
+  <a class="chip" href="#hero">Обложка</a>
+  <a class="chip" href="#cast">Гадательный стол</a>
+  <a class="chip" href="#pouch">Опись мешочка</a>
+  <a class="chip" href="#info">Сведения</a>
+  <a class="chip" href="#cond">Условия</a>
+  <a class="chip" href="#langs">Названия</a>
+  <a class="chip" href="#toc">Оглавление</a>
+  <a class="chip" href="#about">Описание</a>
+  <a class="chip" href="#frag">Фрагменты</a>
+  <a class="chip" href="#trans">Две передачи</a>
+  <a class="chip" href="#quotes">Без перевода</a>
+  <a class="chip" href="#alch">Алхимики</a>
+  <a class="chip" href="#bib">Библиография</a>
+  <a class="chip" href="#registry">Реестр бросков</a>
+  <a class="chip" href="#after">Послесловие</a>
+  <a class="chip" href="#seal">Печать</a>
+</nav>
+
+<main class="page">
+
+  <!-- ================= ГЕРОЙ ================= -->
+  <section id="hero" class="hero">
+    <div class="cover">
+      <div class="cover-in" id="coverIn">
+        <img id="coverImg" src="../images/osteomantia.png" alt="Обложка тома «Osteomantia» — красный переплёт с птичьими костями и гадательными трещинами" decoding="async">
+        <svg class="fb" viewBox="0 0 300 400" role="img" aria-label="Обложка тома «Osteomantia: Divinatio per Ossibus Avium»">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4a1420"/><stop offset=".55" stop-color="#24100c"/><stop offset="1" stop-color="#120a08"/>
+            </linearGradient>
+            <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8a6a2f"/><stop offset=".5" stop-color="#f2cd7c"/><stop offset="1" stop-color="#8a6a2f"/>
+            </linearGradient>
+            <radialGradient id="hg" cx=".5" cy=".46" r=".5">
+              <stop offset="0" stop-color="#d9a441" stop-opacity=".34"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#cg)"/>
+          <rect x="12" y="12" width="276" height="376" fill="none" stroke="url(#gg)" stroke-width="1.4"/>
+          <rect x="20" y="20" width="260" height="360" fill="none" stroke="#b4243a" stroke-opacity=".4"/>
+          <circle cx="150" cy="196" r="90" fill="url(#hg)"/>
+          <g stroke="#ece4d2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".92">
+            <path d="M112 150 L 188 244"/>
+            <path d="M188 150 L 112 244"/>
+          </g>
+          <g fill="#ece4d2">
+            <circle cx="108" cy="146" r="10"/><circle cx="118" cy="156" r="8"/>
+            <circle cx="192" cy="146" r="10"/><circle cx="182" cy="156" r="8"/>
+            <circle cx="108" cy="248" r="10"/><circle cx="118" cy="238" r="8"/>
+            <circle cx="192" cy="248" r="10"/><circle cx="182" cy="238" r="8"/>
+          </g>
+          <g stroke="#b4243a" stroke-width="2" fill="none">
+            <path d="M138 178 L 150 196 L 142 214"/><path d="M162 178 L 150 196 L 160 216"/>
+          </g>
+          <text x="150" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f2cd7c" letter-spacing="3">OSTEOMANTIA</text>
+          <text x="150" y="106" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#b6ac95" letter-spacing="2">DIVINATIO PER OSSIBUS AVIUM</text>
+          <text x="150" y="300" text-anchor="middle" font-family="monospace" font-size="20" fill="#35c2b0" letter-spacing="4">☰☱☲</text>
+          <text x="150" y="368" text-anchor="middle" font-family="monospace" font-size="9" fill="#8a9184" letter-spacing="3">OS IN MANU · LECTIO PERSONALIS</text>
+        </svg>
+        <a class="cover-link" href="../images/osteomantia.png" target="_blank" rel="noopener">Рассмотреть переплёт</a>
+      </div>
+      <svg class="pouch" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6b4a2a"/><stop offset="1" stop-color="#2e1e12"/></linearGradient></defs>
+        <path d="M28 34 C 18 52 16 74 30 86 C 44 96 62 96 74 86 C 88 74 84 52 74 34 Z" fill="url(#pg)" stroke="#d9a441" stroke-opacity=".5"/>
+        <path d="M28 34 C 40 28 62 28 74 34" fill="none" stroke="#d9a441" stroke-opacity=".7" stroke-width="2"/>
+        <path d="M34 30 C 40 18 62 18 68 30" fill="none" stroke="#a4552a" stroke-width="2.4"/>
+        <g stroke="#ece4d2" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M42 56 L 58 72"/><path d="M58 56 L 44 72"/>
+        </g>
+      </svg>
+      <div class="cover-cap">images/osteomantia.png · красная кожа · мешочек тяжелее книги</div>
+    </div>
+
+    <div>
+      <span class="badge">◈ Раздел III · Травы, Кости и Кровь · Народная магия ◈</span>
+      <h1>Остеомантия:<br>Гадание на Птичьих Костях</h1>
+      <div class="hero-lat">Osteomantia: Divinatio per Ossibus Avium</div>
+      <p class="hero-sub">Гадание, в котором отвечает не кость и не птица, а путь, которым птица не полетела. Трещина — карта несостоявшегося полёта; читающий её уже прошёл этим путём.</p>
+      <div class="tags">
+        <span class="tag d">☠️ Высокий · знание с необратимым источником</span>
+        <span class="tag">🦴 Читается с костью в руке</span>
+        <span class="tag j">🖐 Кости собраны лично читателем</span>
+        <span class="tag c">👝 Мешочек из птичьей кожи</span>
+        <span class="tag">3 книги · 33 кости · 12 приложений</span>
+      </div>
+      <div class="acts">
+        <a class="btn p" href="#cast">🦴 Бросить кость</a>
+        <a class="btn" href="#quotes">☰ Цитаты без перевода</a>
+        <a class="btn" href="#bib">📚 Библиография</a>
+      </div>
+      <div class="stamp" aria-hidden="true">СОБРАНО ЛИЧНО<br><span style="font-size:.8em">иначе отвечает не вам</span></div>
+    </div>
+  </section>
+
+  <div class="holdbar">
+    <label for="held"><span class="hsw" aria-hidden="true"></span> 🦴 Кость читателя</label>
+    <span class="hstate"></span>
+    <span style="flex:1;min-width:220px;font-size:.92rem;color:var(--bone-dim)">Отложенная кость не запрещает чтение — она лишь скрывает мозговые места тома. Скрытое остаётся действительным и, по описи, уже прочитанным.</span>
+  </div>
+
+  <div class="orn" aria-hidden="true">☰ ≡ ☱ ≡ ☲</div>
+
+  <!-- ================= ГАДАТЕЛЬНЫЙ СТОЛ ================= -->
+  <section id="cast" class="reveal">
+    <div class="head"><i>I</i><h2>Гадательный стол</h2><span class="rule"></span></div>
+    <div class="panel">
+      <p class="lead">Выберите кость из мешочка. Кость ляжет сама; трещина проступит поперёк того места, где вы держали её пальцами. Толкование приводится по третьей книге и не подлежит уточнению: уточнение есть второй бросок.</p>
+
+      <div class="bonerow" role="group" aria-label="Выбор кости из мешочка">
+        <label class="boneopt" for="b1"><em>☰</em> Ворон · коракоид</label>
+        <label class="boneopt" for="b2"><em>☱</em> Сова · свод черепа</label>
+        <label class="boneopt" for="b3"><em>☲</em> Жаворонок · цевка</label>
+        <label class="boneopt" for="b4"><em>☵</em> Дрозд · вилочка</label>
+        <label class="boneopt" for="b5"><em>☶</em> Ястреб · плечевая</label>
+        <label class="boneopt" for="b6"><em>☷</em> Гусь · фаланга крыла</label>
+      </div>
+
+      <div class="cast-none">Кость не брошена. Мешочек закрыт, но, согласно описи, уже открыт — см. приложение З.</div>
+
+      <!-- I. Ворон -->
+      <div class="cast cast-1">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Коракоид ворона с трещинами">
+            <path d="M74 34 C 60 40 56 56 66 66 C 76 76 92 74 98 64 L 138 168 C 128 178 128 196 142 204 C 158 213 176 204 176 188 C 176 174 164 166 152 168 L 112 62 C 122 52 120 36 106 30 C 94 25 82 28 74 34Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M84 46 C 92 42 102 44 106 52" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <path d="M148 182 C 156 178 166 182 168 190" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <ellipse cx="104" cy="112" rx="7" ry="12" fill="#d8c9a4" opacity=".8" transform="rotate(-22 104 112)"/>
+            <path class="crack" d="M92 78 L 104 104 L 96 126 L 110 150"/>
+            <path class="crack c2" d="M104 104 L 124 112"/>
+            <path class="crack c3" d="M96 126 L 78 134"/>
+            <g fill="#8e1220"><circle cx="110" cy="152" r="3"/><circle cx="124" cy="112" r="2.2"/></g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость I. Ворон</h3>
+          <div class="cast-lat">os coracoideum · Corvus corax</div>
+          <div class="trigrams">☰ ☰ ☱</div>
+          <dl>
+            <dt>Признак</dt><dd>Трещина идёт против наклона кости и потому считается восходящей</dd>
+            <dt>Толкование</dt><dd>Ответ уже был дан — в тот день, когда ворон сел не на ту ветку. Вы merely узнаёте его</dd>
+            <dt>Запрет</dt><dd>Не спрашивать о возвращении: коракоид помнит только падения</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Кость названа птичьей условно: ворон в момент смерти летел не он, а то, что его несло. Уточнение породы отнесено к приложению Ж и не выполнено.</div>
+        </div>
+      </div>
+
+      <!-- II. Сова -->
+      <div class="cast cast-2">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Свод черепа совы с трещинами">
+            <path d="M40 150 C 40 78 82 40 112 40 C 146 40 184 78 184 150 C 168 162 140 168 112 168 C 84 168 56 162 40 150Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M56 148 C 62 96 88 62 112 60 C 138 62 164 96 170 148" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <ellipse cx="86" cy="120" rx="18" ry="22" fill="#d8c9a4"/>
+            <ellipse cx="140" cy="120" rx="18" ry="22" fill="#d8c9a4"/>
+            <path d="M112 60 L 112 168" fill="none" stroke="#8a7f5c" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <path class="crack" d="M112 62 L 106 92 L 118 118 L 108 148"/>
+            <path class="crack c2" d="M118 118 L 148 128"/>
+            <path class="crack c3" d="M106 92 L 74 86"/>
+            <g fill="#8e1220"><circle cx="108" cy="150" r="3"/><circle cx="148" cy="128" r="2.2"/></g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость II. Сова</h3>
+          <div class="cast-lat">calvaria · Strix aluco</div>
+          <div class="trigrams">☱ ☵ ☱</div>
+          <dl>
+            <dt>Признак</dt><dd>Шов расходится раньше трещины; расхождение шва ответом не считается</dd>
+            <dt>Толкование</dt><dd>Тишина, которую вы приняли за отсутствие ответа, была ответом совы. Сова отвечает тишиной дважды</dd>
+            <dt>Запрет</dt><dd>Не гадать в сумерках: сова в это время ещё считает</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Свод принадлежал сове, слышавшей тишину до того, как тишина наступила. Принадлежность подтверждена самой тишиной и потому не проверяема.</div>
+        </div>
+      </div>
+
+      <!-- III. Жаворонок -->
+      <div class="cast cast-3">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Цевка жаворонка с трещинами">
+            <path d="M96 30 C 84 30 78 42 84 52 C 88 60 96 62 100 60 L 104 190 C 96 194 92 204 98 212 C 104 220 118 220 124 212 C 130 204 126 194 118 190 L 122 60 C 128 62 136 58 138 50 C 142 40 134 28 122 30 C 114 31 104 31 96 30Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M104 66 L 108 186" fill="none" stroke="#8a7f5c" stroke-width="1.2"/>
+            <path d="M116 66 L 114 186" fill="none" stroke="#8a7f5c" stroke-width="1.2"/>
+            <circle cx="104" cy="204" r="7" fill="#d8c9a4"/><circle cx="120" cy="204" r="7" fill="#d8c9a4"/>
+            <path class="crack" d="M100 84 L 116 106 L 102 130 L 118 154"/>
+            <path class="crack c2" d="M116 106 L 132 100"/>
+            <path class="crack c3" d="M102 130 L 86 138"/>
+            <g fill="#8e1220"><circle cx="118" cy="156" r="3"/></g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость III. Жаворонок</h3>
+          <div class="cast-lat">tarsometatarsus · Alauda arvensis</div>
+          <div class="trigrams">☲ ☳ ☲</div>
+          <dl>
+            <dt>Признак</dt><dd>Трещина делит кость на отрезки, число которых равно высоте пения, а не длине кости</dd>
+            <dt>Толкование</dt><dd>Вам сообщают высоту, с которой вас видно. Кто видит — не сообщается; сообщается только, что видят</dd>
+            <dt>Запрет</dt><dd>Не пересчитывать отрезки: при пересчёте появляется ещё один, обычно уже знакомый</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Цевка считала высоту до падения и продолжила счёт после. Отсчёт ведётся в единицах, отсутствующих в приложении В.</div>
+        </div>
+      </div>
+
+      <!-- IV. Дрозд -->
+      <div class="cast cast-4">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Вилочка дрозда с трещинами">
+            <path d="M56 40 C 46 46 46 60 56 66 L 100 132 L 100 200 C 92 206 92 218 104 222 C 116 226 126 218 124 208 C 123 202 118 200 116 200 L 116 132 L 164 66 C 174 60 174 46 164 40 C 154 34 144 40 142 50 L 108 106 L 76 50 C 74 40 66 34 56 40Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M64 54 L 106 118" fill="none" stroke="#8a7f5c" stroke-width="1.2"/>
+            <path d="M156 54 L 112 118" fill="none" stroke="#8a7f5c" stroke-width="1.2"/>
+            <ellipse cx="108" cy="150" rx="6" ry="14" fill="#d8c9a4"/>
+            <path class="crack" d="M84 78 L 104 108 L 96 140 L 110 172"/>
+            <path class="crack c2" d="M104 108 L 132 84"/>
+            <path class="crack c3" d="M96 140 L 78 148"/>
+            <g fill="#8e1220"><circle cx="110" cy="174" r="3"/><circle cx="132" cy="84" r="2.2"/></g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость IV. Дрозд</h3>
+          <div class="cast-lat">furcula · Turdus merula</div>
+          <div class="trigrams">☵ ☷ ☴</div>
+          <dl>
+            <dt>Признак</dt><dd>Трещина выбирает одну из двух ветвей; выбранная ветвь считается желанием, вторая — отказом</dd>
+            <dt>Толкование</dt><dd>Загаданы два желания. Исполнится то, которое вы не загадывали; второе исполнится вместо первого</dd>
+            <dt>Запрет</dt><dd>Не ломать вилочку вдвоём: сломавший вдвоём получает половину ответа, а половина ответа неделима</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Вилочка дрозда соединяет не ключицы, а два намерения. Оба намерения принадлежат читающему, и одно из них он ещё не имел.</div>
+        </div>
+      </div>
+
+      <!-- V. Ястреб -->
+      <div class="cast cast-5">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Плечевая кость ястреба с трещинами">
+            <path d="M62 44 C 46 44 38 60 48 72 C 54 80 66 82 74 76 L 128 176 C 120 186 122 202 136 208 C 152 214 168 204 168 188 C 168 176 158 168 146 170 L 96 68 C 104 58 100 44 86 40 C 78 38 68 40 62 44Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M60 58 C 70 52 84 56 88 66" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <path d="M78 78 C 92 84 100 96 104 108" fill="none" stroke="#8a7f5c" stroke-width="1.6"/>
+            <ellipse cx="112" cy="132" rx="7" ry="13" fill="#d8c9a4" transform="rotate(-28 112 132)"/>
+            <path class="crack" d="M86 88 L 104 112 L 96 138 L 116 162"/>
+            <path class="crack c2" d="M104 112 L 126 118"/>
+            <path class="crack c3" d="M96 138 L 76 144"/>
+            <g fill="#8e1220"><circle cx="116" cy="164" r="3.2"/><circle cx="126" cy="118" r="2.2"/></g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость V. Ястреб</h3>
+          <div class="cast-lat">humerus · Accipiter nisus</div>
+          <div class="trigrams">☶ ☰ ☶</div>
+          <dl>
+            <dt>Признак</dt><dd>Трещина не доходит до сустава и потому считается удержанной</dd>
+            <dt>Толкование</dt><dd>Вас держат. Отпустить может только держащий; держащий не установлен, поскольку ustanовлен вами</dd>
+            <dt>Запрет</dt><dd>Не гадать о добыче: плечевая отвечает о том, кто добыча</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Кость не отпускает и после отделения от птицы. Отделение признано состоявшимся только со стороны птицы.</div>
+        </div>
+      </div>
+
+      <!-- VI. Гусь -->
+      <div class="cast cast-6">
+        <div class="plate">
+          <span class="tp" aria-hidden="true"></span>
+          <svg class="bone" viewBox="0 0 220 250" role="img" aria-label="Фаланга крыла гуся с трещинами">
+            <path d="M78 70 C 66 70 60 84 68 94 C 74 102 86 102 92 96 L 128 158 C 122 166 124 180 136 184 C 150 188 162 178 160 166 C 158 156 148 152 140 154 L 106 92 C 112 84 108 72 96 68 C 90 66 84 68 78 70Z"
+                  fill="#efe7d2" stroke="#4a4230" stroke-width="2"/>
+            <path d="M76 82 C 86 78 96 82 98 90" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <path d="M136 164 C 146 160 154 164 156 172" fill="none" stroke="#8a7f5c" stroke-width="1.4"/>
+            <ellipse cx="112" cy="124" rx="6" ry="10" fill="#d8c9a4" transform="rotate(-30 112 124)"/>
+            <path class="crack" d="M92 100 L 108 120 L 100 142 L 120 158"/>
+            <path class="crack c2" d="M108 120 L 128 124"/>
+            <path class="crack c3" d="M100 142 L 82 148"/>
+            <g fill="#8e1220"><circle cx="120" cy="160" r="3"/></g>
+            <g stroke="#6a6340" stroke-width="1" fill="none" opacity=".6" stroke-dasharray="3 4">
+              <path d="M40 210 C 80 196 140 196 182 210"/>
+            </g>
+          </svg>
+          <div class="scale"><span></span>3 cm<span></span></div>
+        </div>
+        <div class="cast-body">
+          <h3>Кость VI. Гусь</h3>
+          <div class="cast-lat">phalanx alae · Anser anser</div>
+          <div class="trigrams">☷ ☴ ☷</div>
+          <dl>
+            <dt>Признак</dt><dd>Трещина направлена в сторону, противоположную перелёту; направление перелёта неизвестно</dd>
+            <dt>Толкование</dt><dd>Вам сообщают о пути, который состоится без вас. Сообщают заранее, чтобы вы не успели согласиться</dd>
+            <dt>Запрет</dt><dd>Не гадать в стае: стая отвечает хором, а хор не переводится</dd>
+          </dl>
+          <div class="verdict"><b>Заключение костореза</b>Фаланга принадлежала гусю, летевшему в клину, которого не было. Клин учтён в описи перелётов как отдельная птица.</div>
+        </div>
+      </div>
+
+      <div class="alert i" style="margin-top:22px">
+        <b class="t">Правило одного броска</b>
+        Второй бросок отвечает на первый вопрос, а первый — на второй. Повторное гадание об одном и том же допускается и приводит к тому же результату заранее.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ОПИСЬ МЕШОЧКА ================= -->
+  <section id="pouch" class="reveal">
+    <div class="head"><i>II</i><h2>👝 Опись мешочка</h2><span class="rule"></span></div>
+    <div class="panel">
+      <p style="color:var(--bone-dim)">Собрано шесть костей; в мешочке при описи оказалось семь. Седьмая кость не определена до птицы и потому не бросается: она уже лежит.</p>
+      <div class="tbl-wrap">
+        <table class="reg">
+          <thead><tr><th>№</th><th>Кость</th><th>Птица</th><th>Триграмма</th><th>Отметка</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">I</td><td>Коракоид</td><td>Ворон</td><td class="tri">☰ ☰ ☱</td><td><span class="st a">собрана лично</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">II</td><td>Свод черепа</td><td>Сова</td><td class="tri">☱ ☵ ☱</td><td><span class="st a">собрана лично</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">III</td><td>Цевка</td><td>Жаворонок</td><td class="tri">☲ ☳ ☲</td><td><span class="st b">считает высоту</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">IV</td><td>Вилочка</td><td>Дрозд</td><td class="tri">☵ ☷ ☴</td><td><span class="st a">собрана лично</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">V</td><td>Плечевая</td><td>Ястреб</td><td class="tri">☶ ☰ ☶</td><td><span class="st c">не отпускает</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">VI</td><td>Фаланга крыла</td><td>Гусь</td><td class="tri">☷ ☴ ☷</td><td><span class="st b">перелёт без вас</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--blood-bright)">VII</td><td>не определена</td><td>не установлена</td><td class="tri">∅ ∅ ∅</td><td><span class="st c">не бросается · уже лежит</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СВЕДЕНИЯ ================= -->
+  <section id="info" class="reveal">
+    <div class="head"><i>III</i><h2>📜 Сведения</h2><span class="rule"></span></div>
+    <div class="panel">
+      <dl class="dl">
+        <dt>Автор</dt><dd>не указан; на титуле — «Собрано тем, кто поднял кость и не отпустил»</dd>
+        <dt>Косторез</dt><dd>смотритель мешочка; имя не сохранилось, сохранилась подпись в виде трещины</dd>
+        <dt>Год создания</dt><dd>не установлен; кости датированы по птицам, птицы — по перелётам, перелёты — по кости</dd>
+        <dt>Место создания</dt><dd>птичий двор за кладбищенской стеной; двор старше стены и питает её</dd>
+        <dt>Язык оригинала</dt><dd>латынь с шаманскими вставками; полевые отметки — на костяном наречии</dd>
+        <dt>Объём</dt><dd>3 книги, 33 кости, 12 приложений и одна кость без птицы</dd>
+        <dt>Переплёт</dt><dd>красная кожа; внутрь вложен мешочек из птичьей кожи, который тяжелее книги</dd>
+        <dt>Экземпляр</dt><dd>единственный; отломанный фрагмент считается тем же экземпляром и учитывается отдельно</dd>
+        <dt>Особая отметка</dt><dd>при описи в мешочке оказалось семь костей; собрано было шесть, все — лично</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= УСЛОВИЯ ================= -->
+  <section id="cond" class="reveal">
+    <div class="head"><i>IV</i><h2>⚠️ Условия хранения и выдачи</h2><span class="rule"></span></div>
+    <div class="grid2">
+      <div class="panel">
+        <ul class="cond">
+          <li><span>🦴</span><span><b>Читается с костью в руке.</b> Кость выдаётся вместе с томом и возвращается прочитанной. Без кости мозговые места тома не проступают.</span></li>
+          <li><span>🖐</span><span><b>Кости должны быть собраны лично читателем.</b> Собранное не вами костью читается, но отвечает не вам; ответ при этом считается вашим.</span></li>
+          <li><span>👝</span><span><b>Хранится в мешочке из птичьей кожи.</b> Мешочек не открывать до полуночи; открытый до полуночи считается уже открытым и учитывается как бросок.</span></li>
+          <li><span>🔥</span><span><b>Не обжигать кость ради трещины.</b> Обожжённая кость отвечает то, что вы хотели услышать; согласие кости не ответ, а свидетельство о вас.</span></li>
+          <li><span>🌙</span><span><b>Выдаётся только после полуночи и только левой рукой</b> — общее правило фонда; правая рука считается веткой.</span></li>
+          <li><span>🚫</span><span><b>Не гадать дважды об одном.</b> Второй бросок отвечает на первый вопрос, а первый — на второй; порядок вопросов от порядка бросков не зависит.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px">
+          <h3>☠️ Уровень опасности</h3>
+          <p><b style="color:var(--blood-bright)">Высокий. Категория: знание с необратимым источником.</b></p>
+          <p>Побочные эффекты: щелчки в суставах при перемене погоды; узнавание птиц по походке; ощущение, что кость в руке теплее руки; сны о полёте, в которых вы не птица, а то, что её несло.</p>
+          <p style="color:var(--bone-dim)">Требуемый уровень: сборщик первого допуска. Допуск присваивается после первого лично собранного образца, а сбор требует допуска.</p>
+        </div>
+        <div class="panel">
+          <h3>🏛️ Местоположение в библиотеке</h3>
+          <p>Раздел III, костяной шкаф №2, нижняя полка, между «Гнилой Ботаникой» (id 13) и «Поваренной Книгой Ведьмы» (id 15).</p>
+          <p style="color:var(--bone-dim)">Соседство с «Книгой Вэй-Нара» (id 37) запрещено: при соседстве кладбищенские травы прорастают в костный мозг, и кость начинает отвечать травами.</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert d">
+      <b class="t">⚠ Предупреждение хранителя</b>
+      Остеомантия не предсказывает будущее. Она сообщает маршрут, которым птица не полетела. Прочитавший трещину уже прошёл этим маршрутом — иначе он не сумел бы её прочесть.
+    </div>
+    <div class="alert">
+      <b class="t">Архивная пометка</b>
+      Мешочек из птичьей кожи не определён до птицы. Кожа имеет поры, характерные для пернатого, и шов, характерный для руки. Шов выполнен изнутри.
+    </div>
+  </section>
+
+  <!-- ================= НАЗВАНИЯ ================= -->
+  <section id="langs" class="reveal">
+    <div class="head"><i>V</i><h2>🌐 Названия на магических языках</h2><span class="rule"></span></div>
+    <div class="panel langs">
+      <div class="row"><span class="n">Латынь</span><span class="v">Osteomantia: Divinatio per Ossibus Avium</span></div>
+      <div class="row"><span class="n">Древнекитайский</span><span class="v han" lang="zh-Hant">骨占卜：鸟骨占卜</span></div>
+      <div class="row"><span class="n">Язык Шаманов</span><span class="v g">☰☱☲ ≡ ☵☶☷</span></div>
+      <div class="row"><span class="n">Нотация косторезов</span><span class="v g" style="color:var(--marrow-bright)">кость → трещина → птица → ответ</span></div>
+      <div class="row"><span class="n">Костяное наречие</span><span class="v g" style="color:var(--crow)">⌇⍜⌇ ⍜ ⌇⍜⍜⌇</span></div>
+      <div class="cur"><b>Комментарий хранителя</b>Шаманская запись читается в обе стороны; обратное чтение считается броском и в реестре не отличимо от броска рукой. Китайское название при произнесении вслух определяет породу птицы, которой у кости нет.</div>
+    </div>
+  </section>
+
+  <!-- ================= ОГЛАВЛЕНИЕ ================= -->
+  <section id="toc" class="reveal">
+    <div class="head"><i>VI</i><h2>📖 Оглавление</h2><span class="rule"></span></div>
+
+    <details class="acc" open>
+      <summary>Книга I. О сборе<span class="cnt">гл. 1–9</span></summary>
+      <div class="acc-b"><ul class="arts">
+        <li><b>1</b>Что считается собранным лично</li>
+        <li><b>2</b>О кости, поднятой чужой рукой</li>
+        <li><b>3</b>Птичий двор и его старшинство над стеной</li>
+        <li><b>4</b>Сбор после смерти птицы и до неё</li>
+        <li><b>5</b>О мешочке из птичьей кожи</li>
+        <li><b>6</b>Кость, найденная до поиска</li>
+        <li><b>7</b>Пересчёт костей: почему их семь</li>
+        <li><b>8</b>Хранение в темноте и в полёте</li>
+        <li><b>9</b>О седьмой кости, не определённой до птицы</li>
+      </ul></div>
+    </details>
+
+    <details class="acc">
+      <summary>Книга II. О трещине<span class="cnt">гл. 10–21</span></summary>
+      <div class="acc-b"><ul class="arts">
+        <li><b>10</b>Трещина как несостоявшийся полёт</li>
+        <li><b>11</b>Направление излома и направление ветра</li>
+        <li><b>12</b>Обжиг: запрет и его последствия</li>
+        <li><b>13</b>Шов, расходящийся раньше трещины</li>
+        <li><b>14</b>Коракоид: кость падения</li>
+        <li><b>15</b>Свод черепа: кость тишины</li>
+        <li><b>16</b>Цевка: кость высоты</li>
+        <li><b>17</b>Вилочка: кость двух желаний</li>
+        <li><b>18</b>Плечевая: кость удержания</li>
+        <li><b>19</b>Фаланга: кость перелёта</li>
+        <li><b>20</b>Триграммы и их костяные соответствия</li>
+        <li><b>21</b>О трещине, которая не проступила</li>
+      </ul></div>
+    </details>
+
+    <details class="acc">
+      <summary>Книга III. Об ответе<span class="cnt">гл. 22–33</span></summary>
+      <div class="acc-b"><ul class="arts">
+        <li><b>22</b>Кто отвечает: кость, птица или маршрут</li>
+        <li><b>23</b>Ответ, данный до вопроса</li>
+        <li><b>24</b>Правило одного броска</li>
+        <li><b>25</b>Второй бросок и подмена вопросов</li>
+        <li><b>26</b>Согласие кости как свидетельство о вас</li>
+        <li><b>27</b>О гадании в стае</li>
+        <li><b>28</b>Толкование, которое нельзя уточнять</li>
+        <li><b>29</b>Признаки того, что ответ уже исполнен</li>
+        <li><b>30</b>О наследовании кости</li>
+        <li><b>31</b>Возврат кости в мешочек</li>
+        <li><b>32</b>Кость, которая теплее руки</li>
+        <li><b>33</b>Последний бросок: кто его производит</li>
+      </ul></div>
+    </details>
+
+    <div class="panel" style="margin-top:14px">
+      <h3>Приложения (двенадцать)</h3>
+      <ul class="arts">
+        <li><b>А</b>Таблица «кость — птица — триграмма — ветер»</li>
+        <li><b>Б</b>Опись мешочка (семь при шести)</li>
+        <li><b>В</b>Единицы высоты (отсутствуют)</li>
+        <li><b>Г</b>Реестр бросков (заполняется сам)</li>
+        <li><b>Д</b>Список сборщиков (имена стёрты)</li>
+        <li><b>Е</b>Образец трещины, полученной обжигом (недействителен)</li>
+        <li><b>Ж</b>Определение породы седьмой кости (не выполнено)</li>
+        <li><b>З</b>Протокол открытия мешочка до полуночи</li>
+        <li><b>И</b>Опись перелётов, включая клин без птиц</li>
+        <li><b>К</b>Перечень не поднимавших (все поднимали)</li>
+        <li><b>Л</b>Акт о шве, выполненном изнутри</li>
+        <li><b>М</b>Приложение без кости, считающееся брошенным</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= ОПИСАНИЕ ================= -->
+  <section id="about" class="reveal">
+    <div class="head"><i>VII</i><h2>Описание книги</h2><span class="rule"></span></div>
+    <div class="panel">
+      <p>«Остеомантия» — определитель и гадательник одновременно, причём определение здесь предшествует гаданию и делает его излишним. Чтобы бросить кость, следует знать, чья она; чтобы узнать, чья она, следует прочитать трещину; трещина проступает при броске. Круг признан рабочим и потому не разомкнут.</p>
+      <p>Автор исходит из того, что птица оставляет после себя не скелет, а перечень путей, которыми она не полетела. Кость — хранилище этих путей; трещина — их карта. Гадание, таким образом, есть не предсказание, а чтение уже совершившегося, но не в этом мире.</p>
+      <p>Центральная фигура текста — не птица и не косторез, а Полёт. Он описан как самостоятельное существо, временно пользовавшееся птицей; в поздних главах Полёт переживает птицу, переходит в кость, затем в мешочек, затем в того, кто мешочек держит. Хранители полагают, что том следует каталогизировать не как книгу о гадании, а как книгу о читателе, но соответствующая графа в инвентаре отсутствует.</p>
+      <h3 style="margin-top:20px">Ход изложения</h3>
+      <p><b>Книга I</b> устанавливает, что считается собранным лично. Сбор доверяется руке, но рука не считается надёжной: она может быть чужой в момент сбора и своей в момент записи. Вводится мешочек из птичьей кожи, не определённой до птицы.</p>
+      <p><b>Книга II</b> — определитель шести костей и их трещин. Каждая кость отвечает своим предметом: коракоид — падением, свод — тишиной, цевка — высотой, вилочка — желанием, плечевая — удержанием, фаланга — перелётом. Обжиг запрещён, поскольку даёт верный ответ.</p>
+      <p><b>Книга III</b> описывает ответ и его необратимость. Ответ приходит до вопроса; вопрос нужен лишь для того, чтобы установить, какому ответу он соответствует. Последняя глава сообщает, кто производит последний бросок, и обрывается, не сообщая.</p>
+    </div>
+  </section>
+
+  <!-- ================= ФРАГМЕНТЫ ================= -->
+  <section id="frag" class="reveal">
+    <div class="head"><i>VIII</i><h2>Избранные фрагменты</h2><span class="rule"></span></div>
+
+    <div class="panel" style="margin-bottom:15px">
+      <h3>Фрагмент I. О сборе</h3>
+      <p>«Подними кость сам. Если кость поднята не тобой, она ответит не тебе — но ответ будет записан на тебя, и записанное не оспаривается. Личность сборщика устанавливается по тому, кто держал, а не по тому, кто поднял».</p>
+      <div class="cur"><b>Комментарий хранителя</b>Здесь «держал» и «поднял» — не действия, а должности. В описи обе значатся занятыми одним лицом, которое не согласно одновременно.</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:15px">
+      <h3>Фрагмент II. О трещине</h3>
+      <p class="marrow">«Трещина — не случайность и не изъян. Это путь, которым птица не полетела. Читая её, ты узнаёшь несостоявшееся; узнанное несостоявшееся считается состоявшимся, и потому ты уже прошёл этим путём».</p>
+      <div class="mhint">🦴 мозговое место — возьмите кость</div>
+      <div class="cur"><b>Комментарий хранителя</b>В раннем списке вместо «не полетела» стоит «полетела дважды». Разночтение устранено комиссией: оба варианта брошены, после чего перестали различаться.</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:15px">
+      <h3>Фрагмент III. Об обжиге</h3>
+      <p>«Не жги кость, чтобы получить трещину. Обожжённая кость соглашается с тобой, а согласие кости есть не ответ, а свидетельство о тебе. Свидетельство приобщается к реестру и не отзывается».</p>
+      <div class="cur"><b>Комментарий хранителя</b>Комиссия проверила запрет на четырёх образцах. Все четыре согласились. Проверка признана проведённой, а образцы — свидетелями.</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:15px">
+      <h3>Фрагмент IV. О втором броске</h3>
+      <p>«Бросивший дважды получает два ответа, но не на свои вопросы: второй ответ придёт на первый вопрос, а первый — на второй. Кто бросает трижды, получает ответ на вопрос, который ещё не задал, и с тех пор не задаёт его».</p>
+      <div class="cur"><b>Комментарий хранителя</b>Реестр содержит одиннадцать бросков и девять вопросов. Соответствие установлено для всех, кроме двух бросков, которые соответствуют друг другу.</div>
+    </div>
+
+    <div class="panel">
+      <h3>Фрагмент V. Из приложения без кости</h3>
+      <p style="color:var(--muted);font-style:italic">«(место для кости, считающейся брошенной)»</p>
+      <div class="cur"><b>Комментарий хранителя</b>Приложение М брошено всеми одиннадцатью заявителями. Результат в описи не приводится, поскольку приведение потребовало бы кости.</div>
+    </div>
+  </section>
+
+  <!-- ================= ДВЕ ПЕРЕДАЧИ ================= -->
+  <section id="trans" class="reveal">
+    <div class="head"><i>IX</i><h2>Две передачи: латынь и древнекитайский</h2><span class="rule"></span></div>
+    <p class="lead" style="margin-bottom:20px">Латинская передача полна, но неверна; древнекитайская верна, но неполна. Сверка их между собой не рекомендуется, поскольку сверять некому: сборщик числится по обеим сторонам.</p>
+
+    <div class="panel langcard">
+      <div class="lang-head"><h3>Латинская передача</h3><span class="flag">Latine · полная, но неверная</span><span class="flag">кн. I, II, III</span></div>
+      <div class="lat-text" lang="la">
+        <p><span class="a">CAPUT IV · DE OSSE PERSONALITER SUBLETO</span>Os non loquitur; os respondet. Interrogatio in ave fuit antequam avis esset; qui os tollit, non quaerit sed recipit. Os ab aliena manu sublatum alieno respondet, et responsum tuum scribitur.</p>
+        <p><span class="a">CAPUT X · DE FISSURA</span>Fissura non casus est. Fissura est via quam avis non volavit; qui fissuram legit, iter non factum cognoscit, et iter non factum iam factum est.</p>
+        <p><span class="a">CAPUT XII · DE USTIONE</span>Ne os uras. Os ustum tibi assentitur, et assensio ossis non responsum est sed testimonium de te; testimonium in acta refertur nec revocatur.</p>
+      </div>
+      <div class="cur"><b>Комментарий хранителя</b>Латинская передача названа полной, поскольку в ней ничего не пропущено, и неверной, поскольку пропущенное в ней содержится. Слово «os» здесь означает не кость, а рот птицы; в остальных главах оно означает кость.</div>
+    </div>
+
+    <div class="panel langcard">
+      <div class="lang-head"><h3>Древнекитайская передача</h3><span class="flag">文言 · верная, но неполная</span>
+        <label class="hanlab" for="hanmode"></label></div>
+      <div class="han" lang="zh-Hant">
+        <p>骨不語，骨應。問在鳥先，鳥在骨後。拾骨者非問，乃受。非己所拾，其應非己；然其錄在己，錄者不爭。</p>
+        <p>裂非偶然，乃鳥未飛之路。讀裂者知未行之路；未行之路，既知則已行。故曰：占非預言，乃追記。</p>
+        <p>勿灼骨。灼骨順汝意，順意非答，乃證汝心。證者入冊，冊不還。或問：可再擲乎？答曰：可。再擲者，前問得後答，後問得前答。問者退，其問已擲。</p>
+      </div>
+      <div class="cur"><b>Комментарий хранителя</b>При переводе китайской передачи на латынь исчезли все слова, обозначающие направление полёта. Переводчик восстановил их по смыслу, после чего оригинал стал содержать те же слова на полях. Кто внёс исправления — переводчик или кость — установить не удалось.</div>
+    </div>
+  </section>
+
+  <!-- ================= ЦИТАТЫ БЕЗ ПЕРЕВОДА ================= -->
+  <section id="quotes" class="reveal">
+    <div class="head"><i>X</i><h2>Цитаты на вымышленных языках</h2><span class="rule"></span></div>
+    <div class="alert"><b class="t">Условие публикации</b>Ниже приведены подлинные места тома на языках, не имеющих носителей. Перевод не приводится и не предполагается: перевод есть второй бросок. Списывание допускается левой рукой, с костью в руке; списанное считается прочитанным, но не брошенным.</div>
+
+    <div class="qs">
+      <div class="q">
+        <div class="l">☰ Язык Шаманов · кость I</div>
+        <div class="t" lang="mul">☰☱☲ ≡ ☵☶☷ ≡ ☳</div>
+        <div class="n">Читается в обе стороны. Обратное чтение считается броском и в реестре не отличимо от броска рукой.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Костяное наречие · кость II</div>
+        <div class="t c" lang="mul">⌇⍜⌇ ⍜ ⌇⍜⍜⌇ ⫤ ⍜</div>
+        <div class="n">Знаки выцарапаны на своде черепа изнутри. Царапины совпадают с почерком смотрителя, который отрицает, что царапал.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Наречие Трещин · кость III</div>
+        <div class="t b" lang="mul">⋔⋔⋔ ⋔ ⋔⋔⋔ ⌇ ⋔</div>
+        <div class="n">Приведено по излому, а не по записи. Излом списан до того, как кость треснула; дата списания совпадает с датой падения птицы.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Язык Воронов · кость IV</div>
+        <div class="t r" lang="mul">ᛒᚱᚪᚾ᛫ᚲᚱᚪᚲ᛫ᚾᛁᚠᛚᛁᚷ</div>
+        <div class="n">Руны вырезаны клювом. Птица, вырезавшая строку, не установлена; установлена ветка, на которой она сидела.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Язык Птичьих Костей · кость V</div>
+        <div class="t m" lang="mul">◤◥◤ ◥ ◤◥◥◤ ⫤ ◥◤</div>
+        <div class="n">Углы соответствуют направлениям, которых нет в приложении А. Приложение А содержит восемь направлений; кость указывает девятое.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Наречие Костного Мозга · кость VI</div>
+        <div class="t c" lang="mul">⍾⍾⍾ ⍾ ⍾⍾⍾ ⍾</div>
+        <div class="n">Мозг отсутствует; наречие сохранено. Отсутствие мозга признано носителем и внесено в список сборщиков.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Язык Перелёта · приложение И</div>
+        <div class="t" lang="mul">↗↖↗ ≡ ↘↙↘ ≡ ↗</div>
+        <div class="n">Клин учтён в описи перелётов как отдельная птица. Птица, летевшая в клину, не учтена и потому не считается летевшей.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Гадательные Триграммы · приложение Г</div>
+        <div class="t m" lang="mul">☷☶☵ ☴ ☳☲☱ ☰</div>
+        <div class="n">Расклад приведён без броска. Расклад без броска действителен и, по описи, предшествует всякому броску.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Язык Не-Птицы · кость VII</div>
+        <div class="t b" lang="mul">∅⌇∅ ⌇ ∅⌇⌇∅ ⫤ ∅</div>
+        <div class="n">Язык не установлен, носителей не выявлено, порода не определена. Строка приведена с седьмой кости; седьмая кость приведена с этой строки.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+      <div class="q">
+        <div class="l">☰ Нотация косторезов · приложение М</div>
+        <div class="t" lang="mul">кость → трещина → птица → ответ → кость</div>
+        <div class="n">Цикл замкнут. Выход предусмотрен и совпадает со входом; вход требует кости, которую ещё не подняли.</div>
+        <button class="copy" type="button">Списать</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= АЛХИМИКИ ================= -->
+  <section id="alch" class="reveal">
+    <div class="head"><i>XI</i><h2>Комментарии учёных алхимиков</h2><span class="rule"></span></div>
+    <p class="lead" style="margin-bottom:18px">Комментарии приведены в порядке поступления. Каждый следующий опровергает предыдущий, не касаясь его содержания; опровержения приобщены к реестру как броски.</p>
+    <div class="people">
+      <article class="person">
+        <div class="top"><span class="sig">В</span><span><span class="who">Доктор Вэй-Нара</span><br><span class="inst">Кладбищенская ботаника · отдел трав</span></span></div>
+        <p>Кость пьёт не кровь, а то, что кровь помнит о полёте. Отсюда: собранная на кладбище кость отвечает травами, а собранная во дворе — птицей; собранная лично не отвечает вовсе, поскольку личность сборщика входит в состав ответа и вычитается из него.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">К</span><span><span class="who">Ксель-Уттар</span><br><span class="inst">Лесной институт · ныне дерево</span></span></div>
+        <p>Трещина имеет годичные кольца. Просрочка броска не продлевает срок, а увеличивает диаметр птицы: сборщик, просрочивший на семь дней, обнаруживает семь колец и ни одного полёта. Древесность трещины подтверждается тем, что она растёт в темноте; мешочек считается темнотой, а темнота — почвой.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">И</span><span><span class="who">Магистр Иль-Мерин</span><br><span class="inst">Кафедра зеркального права</span></span></div>
+        <p>Кость следует бросать перед зеркалом, поскольку излом не отражается. Однако отражение показывает седьмую кость брошенной, а брошенную — не поднятой; следовательно, костей восемь, и это не противоречит описи, где их семь, поскольку опись также бросается в отражении, где её восемь.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">Г</span><span><span class="who">Доктор Гхай-Рэтт</span><br><span class="inst">Институт синонимии</span></span></div>
+        <p>«Кость», «трещина» и «ответ» — синонимы, замена которых недопустима: каждая подмена заменяет сам предмет. Отсюда: бросок кости есть бросок сборщика, что предусмотрено главой 24 и не предусмотрено главой 24. Обе формулировки верны, поскольку глава приведена в двух экземплярах, считающихся одним отломком.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">М</span><span><span class="who">Маль-Тэссар</span><br><span class="inst">Отдел забвения лиц</span></span></div>
+        <p>Кость, поднятая лично, забывает лицо поднявшего, но помнит руку. Забвение лица при сохранении памяти о руке признано основанием для повторного сбора: рука узнаётся, лицо не требуется. Отсюда следует, что «лично» относится к руке, а рука не всегда принадлежит тому, кто её носит.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">Д</span><span><span class="who">Атанор Дхун-Ша</span><br><span class="inst">Обрывная коллегия</span></span></div>
+        <p>Благословение действует, будучи прервано на полуслове; бросок — будучи прерван на полутрещине. Следовательно, завершённый бросок не действует, но отвечает. Ответ без действия предусмотрен главой 23, срок которой наступает до вопроса; таким образом, кость ответила раньше, чем брошена, и потому не брошена вовсе.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">Ш</span><span><span class="who">Профессор Кшар-Вез</span><br><span class="inst">Счётная палата оригиналов</span></span></div>
+        <p>Бросок во множественном числе даёт не повторения, а семь равноправных оригиналов расклада. Все семь действительны; действителен также восьмой, отсутствующий, поскольку отсутствие есть форма числа. Пересчёт производится по количеству костей, а костей семь при шести собранных, что даёт восемь раскладов при семи бросках.</p>
+      </article>
+      <article class="person">
+        <div class="top"><span class="sig">Т</span><span><span class="who">Архивариус Тхвэ-Сунн</span><br><span class="inst">Кафедра будущих маргиналий</span></span></div>
+        <p>На полях экземпляра 2031 года стоит пометка, отрицающая, что кость была поднята в 1913 году. Пометка сделана почерком сборщика, который ещё не вылупился, и опровергнута им же в 1913 году — устно, над мешочком. Опровержение старше пометки на сто восемнадцать лет и потому не может её опровергать; пометка сохранена как опровергнутая.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= БИБЛИОГРАФИЯ ================= -->
+  <section id="bib" class="reveal">
+    <div class="head"><i>XII</i><h2>Литература, анализирующая настоящий том</h2><span class="rule"></span></div>
+    <div class="alert i"><b class="t">Справка библиографического отдела</b>Все нижеследующие издания значатся в указателях и отсутствуют в фонде. Заказ принимается письменно и без указания породы птицы: правильно названная птица не находится. Заказ не исполняется, что считается формой исполнения.</div>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Вэй-Нара</div>
+        <div class="ref-t">О костях, собранных не читателем: к вопросу о главе 4 «Osteomantia»</div>
+        <div class="ref-s">Труды кладбищенской ботаники. — 1884. — Вып. 5. — С. 92–137.</div>
+        <div class="ref-m"><span>УДК 598.2:133.4</span><span>цитируется: 29</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Автор показывает, что кость, поднятая чужой рукой, отвечает не поднявшему, но записывается на него. На материале одиннадцати сборов доказывается, что личность сборщика устанавливается по удержанию, а не по поднятию. Приложение содержит перечень не поднимавших; перечень пуст и приложен как доказательство.</p>
+        <p><a class="doi" href="https://doi.org/10.48291/tkb.1884.0092" target="_blank" rel="noopener">doi:10.48291/tkb.1884.0092</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Ксель-Уттар</div>
+        <div class="ref-t">Костная древесность: трещина как годичное кольцо птицы</div>
+        <div class="ref-s">Труды Лесного института. — 1889. — Вып. 13. — С. 151–198.</div>
+        <div class="ref-m"><span>УДК 582.1:598.2</span><span>цитируется: 13</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Трещина рассматривается как древесная порода, растущая в темноте мешочка. Просрочка броска трактуется как прирост диаметра птицы. Автор, ставший деревом к моменту публикации, продолжает числиться соавтором; оттиски подписаны корой и приняты редакцией как собственноручные и костяные.</p>
+        <p><a class="doi" href="https://doi.org/10.11744/tli.1889.0151" target="_blank" rel="noopener">doi:10.11744/tli.1889.0151</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Иль-Мерин</div>
+        <div class="ref-t">Зеркальный расклад: сверка трещины с её отражением</div>
+        <div class="ref-s">Acta Specularia. — 1901. — Fasc. VI. — P. 119–166.</div>
+        <div class="ref-m"><span>УДК 535.317:598.2</span><span>цитируется: 47</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Описан метод броска перед зеркалом, при котором излом не переносится на наблюдателя. Метод применим только при закрытом мешочке; при открытом мешочке зеркало отражает мешочек, а не кость. Приведено восемь протоколов сверки, из которых семь проведены до изготовления кости.</p>
+        <p><a class="doi" href="https://doi.org/10.33507/as.1901.0119" target="_blank" rel="noopener">doi:10.33507/as.1901.0119</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Гхай-Рэтт</div>
+        <div class="ref-t">Синонимия кости и ответа: почему бросок есть бросок сборщика</div>
+        <div class="ref-s">Lexicon Ghai-Rett. Studia Synonymica. — 1922. — T. IV. — P. 177–214.</div>
+        <div class="ref-m"><span>УДК 81'374:133.4</span><span>цитируется: 22</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Доказывается недопустимость синонимической замены «кость — трещина — ответ»: каждая подмена заменяет предмет, а не обозначение. На примере вилочки дрозда показано исполнение желания, которое не загадывалось. Практические рекомендации не приводятся, поскольку приведение признано вторым броском.</p>
+        <p><a class="doi" href="https://doi.org/10.66128/lgr.1922.0177" target="_blank" rel="noopener">doi:10.66128/lgr.1922.0177</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Маль-Тэссар</div>
+        <div class="ref-t">Забвение птицы при сохранении памяти о полёте</div>
+        <div class="ref-s">Grimorium Mal-Tessar. Commentarii Ossei. — 1907. — P. 50–93.</div>
+        <div class="ref-m"><span>УДК 159.953:598.2</span><span>цитируется: 18</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Установлено, что кость сохраняет память о руке и утрачивает память о лице сборщика. На этом основании «лично» квалифицируется как свойство руки, а не человека. Автор приводит двенадцать случаев узнавания руки при полном забвении владельца; в двенадцатом случае владелец узнал руку раньше кости.</p>
+        <p><a class="doi" href="https://doi.org/10.55019/gmt.1907.0050" target="_blank" rel="noopener">doi:10.55019/gmt.1907.0050</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Дхун-Ша</div>
+        <div class="ref-t">Прерванный бросок: полутрещина и полуответ</div>
+        <div class="ref-s">Euchologium Dhun-Sha. Appendix Ossea. — 1913. — P. 141–184.</div>
+        <div class="ref-m"><span>УДК 27-528:133.4</span><span>цитируется: 11</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Сопоставляются два условия действительности: благословение действует, будучи прервано, бросок — будучи не завершён. Автор заключает, что завершённый бросок не действует, но отвечает, и приводит одиннадцать случаев ответа без действия. Одиннадцатый случай — сама статья, брошенная при печати.</p>
+        <p><a class="doi" href="https://doi.org/10.55019/eds.1913.0141" target="_blank" rel="noopener">doi:10.55019/eds.1913.0141</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Кшар-Вез</div>
+        <div class="ref-t">Множественное число кости: семь равноправных оригиналов расклада</div>
+        <div class="ref-s">Thesaurus Numeri. Acta Computi. — 1938. — Sect. X. — P. 494–539.</div>
+        <div class="ref-m"><span>УДК 511.2:598.2</span><span>цитируется: 30</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Бросок во множественном числе трактуется как порождение равноправных оригиналов, а не повторений. На материале реестра показано, что семь бросков дают восемь раскладов при шести собранных костях. Восьмой расклад отсутствует и учитывается как отсутствующий, что повышает точность описи.</p>
+        <p><a class="doi" href="https://doi.org/10.20884/tn.1938.0494" target="_blank" rel="noopener">doi:10.20884/tn.1938.0494</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Аз-Тархун</div>
+        <div class="ref-t">Кость, которую я не поднимал: автоэтнография ответа</div>
+        <div class="ref-s">Исповедь Аз-Тархуна. Приложение к описи. — 1949. — Л. 59–76.</div>
+        <div class="ref-m"><span>УДК 133.4:82-94</span><span>цитируется: 6</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Автор описывает кость, которую не поднимал, и приводит доказательства неподнятия, каждое из которых зафиксировано как бросок. Издание читается с закрытыми глазами и с костью в руке; рецензент прочёл его вслух без кости и был включён в реестр как сборщик.</p>
+        <p><a class="doi" href="https://doi.org/10.10001/azt.1949.0059" target="_blank" rel="noopener">doi:10.10001/azt.1949.0059</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Тхвэ-Сунн</div>
+        <div class="ref-t">Маргиналии на костях читателей, которые ещё не вылупились</div>
+        <div class="ref-s">Journal of Prospective Marginalia. — 2031. — Vol. XV. — P. 102–150.</div>
+        <div class="ref-m"><span>УДК 091.3:598.2</span><span>цитируется: 0</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Статья анализирует пометки на костях, сделанные читателями, которые ещё не вылупились. Дата публикации позже текущей; издание принято к учёту, поскольку отказ потребовал бы ссылки на работу, которая ещё не снесена. Цитируемость равна нулю и растёт назад, как перелёт.</p>
+        <p><a class="doi" href="https://doi.org/10.77104/jpm.2031.0102" target="_blank" rel="noopener">doi:10.77104/jpm.2031.0102</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>
+        <div class="ref-a">Отдел Костей (сост.)</div>
+        <div class="ref-t">Опись мешочка: семь костей при шести собранных, и акт о шве изнутри</div>
+        <div class="ref-s">Ведомость Совета библиотеки. — 1913. — Дело № 14/К. — Л. 1–14.</div>
+        <div class="ref-m"><span>УДК 069.5:598.2</span><span>цитируется: 11</span><span class="abs">в фонде отсутствует</span></div>
+      </summary>
+      <div class="ref-b">
+        <p>Комиссия установила, что костей семь, собрано шесть, а мешочек один. Седьмая кость не определена до птицы и не бросается. Кожа мешочка имеет шов, выполненный изнутри; исполнитель шва не установлен и потому установлен актом. Акт подписан тремя сотрудниками; подписей четыре, четвёртая выполнена трещиной.</p>
+        <p><a class="doi" href="https://doi.org/10.00000/vsb.1913.1414" target="_blank" rel="noopener">doi:10.00000/vsb.1913.1414</a> · шифр хранения 0/0 · экземпляр не поступал</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= РЕЕСТР БРОСКОВ ================= -->
+  <section id="registry" class="reveal">
+    <div class="head"><i>XIII</i><h2>Реестр бросков</h2><span class="rule"></span></div>
+    <div class="panel">
+      <p style="color:var(--bone-dim)">Опись заполняется сама. Бросок, произведённый в настоящем экземпляре, прибавляется немедленно и не убавляется. Отзыв броска приобщается как новый бросок и увеличивает реестр на единицу.</p>
+      <div class="tbl-wrap">
+        <table class="reg">
+          <thead><tr><th>№</th><th>Кость / сборщик</th><th>Расклад</th><th>Ответ</th><th>Состояние</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">XIV-01</td><td>Коракоид ворона<br><span style="font-size:.8rem;color:var(--muted)">1893-11-02 · М. В. Тень</span></td><td class="tri">☰ ☰ ☱</td><td>ответ дан в день, когда ворон сел не на ту ветку</td><td><span class="st a">зафиксирован</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">XIV-02</td><td>Свод совы<br><span style="font-size:.8rem;color:var(--muted)">1901-03-17 · Аз-Тархун</span></td><td class="tri">☱ ☵ ☱</td><td>тишина принята за отсутствие ответа; принятие отменено</td><td><span class="st c">отозван · звучит</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">XIV-03</td><td>Цевка жаворонка<br><span style="font-size:.8rem;color:var(--muted)">1913-07-30 · без имени</span></td><td class="tri">☲ ☳ ☲</td><td>сообщена высота; кто видит — не сообщено</td><td><span class="st b">считает</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--marrow)">XIV-04</td><td>Вилочка дрозда<br><span style="font-size:.8rem;color:var(--muted)">1954-01-09 · нотариус (не явился)</span></td><td class="tri">☵ ☷ ☴</td><td>исполнено желание, которое не загадывалось</td><td><span class="st a">зафиксирован</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);color:var(--blood-bright)">XIV-05</td><td>Кость VII<br><span style="font-size:.8rem;color:var(--muted)">2031-04-01 · Тхвэ-Сунн</span></td><td class="tri">∅ ∅ ∅</td><td>бросок состоится; ответ уже наступил</td><td><span class="st c">не бросается · уже лежит</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;color:var(--bone-dim);font-size:.95rem">Бросков: 5 · Вопросов: 4 · Отзывов: 1 (учтён как бросок) · Определённых пород: 6 при семи костях.</p>
+    </div>
+  </section>
+
+  <!-- ================= ПОСЛЕСЛОВИЕ ================= -->
+  <section id="after" class="reveal">
+    <div class="head"><i>XIV</i><h2>Послесловие костореза</h2><span class="rule"></span></div>
+    <div class="panel">
+      <p style="color:var(--bone-dim)">Ниже приводится всё, что осталось от последней записи смотрителя мешочка. К четвёртой строке почерк перестаёт быть почерком и становится трещиной.</p>
+      <blockquote>«Я не бросал. Я не бросал. Я не бросал.<br>На четвёртый раз кость легла трещиной ко мне».</blockquote>
+      <div class="alert d">
+        <b class="t">🔏 Отметка хранителя</b>
+        С 1913 года Совет рассматривает вопрос о признании мешочка пустым. За это время подано одиннадцать прошений о выдаче. Все одиннадцать заявителей отозвали прошения <span class="glitch" title="Формулировка сохранена в описи без правок, поскольку исправить её оказалось невозможно">не поднимая withdrew 自行</span> — формулировка сохранена в описи без правок, поскольку исправить её оказалось невозможно.
+      </div>
+      <p class="marrow" style="color:var(--bone-dim)">Приписка на внутренней стороне мешочка, учитываемая каталогом как кость нулевая: «Кто дочитал до этого места, тот бросил на предыдущем. Кто не дочитал, тот бросит на следующем. Порядок костей не влияет на порядок ответов».</p>
+      <div class="mhint">🦴 мозговое место — возьмите кость</div>
+    </div>
+  </section>
+
+  <!-- ================= СМЕЖНЫЕ ТОМА ================= -->
+  <section class="reveal">
+    <div class="head"><i>XV</i><h2>Смежные тома фонда</h2><span class="rule"></span></div>
+    <div class="rel-grid">
+      <a class="rel" href="botanica-putrida.html"><small>id 13 · Раздел III</small><span>Гнилая Ботаника: Растения, Пьющие Кровь</span></a>
+      <a class="rel" href="../index.html"><small>id 15 · Раздел III</small><span>Поваренная Книга Ведьмы: 100 Рецептов из Мандрагоры</span></a>
+      <a class="rel" href="../index.html"><small>id 16 · Раздел III</small><span>Соль, Железо и Круг: Защита Дома</span></a>
+      <a class="rel" href="../index.html"><small>id 37 · Раздел VI</small><span>Книга Вэй-Нара: рецепты из кладбищенских трав</span></a>
+      <a class="rel" href="codex-umbrarum.html"><small>id 1 · Раздел I</small><span>Кодекс Теней: Искусство Призыва из Ниоткуда</span></a>
+      <a class="rel" href="../index.html"><small>id 20 · Раздел IV</small><span>Хроника Конца: Пророчества, Которые Сбылись</span></a>
+    </div>
+  </section>
+
+  <!-- ================= ПЕЧАТЬ ================= -->
+  <section id="seal" class="reveal">
+    <div class="head"><i>XVI</i><h2>Печать допуска</h2><span class="rule"></span></div>
+    <div class="seal">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><radialGradient id="sg" cx=".4" cy=".34" r=".8">
+          <stop offset="0" stop-color="#f2cd7c"/><stop offset=".62" stop-color="#a4552a"/><stop offset="1" stop-color="#3a1e10"/>
+        </radialGradient></defs>
+        <circle cx="60" cy="60" r="54" fill="url(#sg)"/>
+        <circle cx="60" cy="60" r="45" fill="none" stroke="#fff3dc" stroke-opacity=".5"/>
+        <circle cx="60" cy="60" r="38" fill="none" stroke="#fff3dc" stroke-opacity=".3" stroke-dasharray="2 5"/>
+        <g stroke="#fff3dc" stroke-width="3.4" stroke-linecap="round" opacity=".9">
+          <path d="M46 44 L 74 72"/><path d="M74 44 L 46 72"/>
+        </g>
+        <text x="60" y="92" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#ffeccd" letter-spacing="1.4">OS IN MANU</text>
+      </svg>
+      <div class="txt">
+        Читается с костью в руке.<br>
+        Кости должны быть собраны лично читателем.<br>
+        Хранится в мешочке из птичьей кожи.<br>
+        Выдаётся только после полуночи и только левой рукой.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © Хранители Библиотеки Запретных Знаний · Раздел III · том XIV<br>
+    Трещина — карта пути, которым птица не полетела. Прочитавший уже прошёл им.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* Обложка: запасной путь и рисованный запасной вариант */
+  var img=document.getElementById("coverImg"), box=document.getElementById("coverIn"), tries=0;
+  if(img&&box){
+    img.addEventListener("error",function(){
+      tries++;
+      if(tries===1){img.src="images/osteomantia.png";return;}
+      box.classList.add("fallback");
+    });
+    img.addEventListener("load",function(){box.classList.remove("fallback");});
+    if(img.complete&&img.naturalWidth===0)box.classList.add("fallback");
+  }
+
+  /* Появление разделов и подсветка ленты — только при поддержке наблюдателя */
+  if("IntersectionObserver" in window){
+    document.documentElement.classList.add("js");
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{threshold:.06,rootMargin:"0px 0px -30px 0px"});
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){io.observe(el);});
+
+    var chips=Array.prototype.slice.call(document.querySelectorAll(".chip")), map={};
+    chips.forEach(function(c){ var t=document.querySelector(c.getAttribute("href")); if(t)map[t.id]=c; });
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&map[e.target.id]){
+          chips.forEach(function(c){c.classList.remove("active");});
+          map[e.target.id].classList.add("active");
+        }
+      });
+    },{rootMargin:"-45% 0px -50% 0px",threshold:0});
+    Object.keys(map).forEach(function(id){var t=document.getElementById(id); if(t)spy.observe(t);});
+  }
+
+  /* Списывание цитат */
+  function fallbackCopy(s){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=s; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok=document.execCommand("copy"); ta.remove(); return ok;
+    }catch(err){return false;}
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".copy"):null;
+    if(!b)return;
+    var t=b.parentNode.querySelector(".t");
+    if(!t)return;
+    var text=t.textContent.trim();
+    var done=function(ok){
+      var old=b.textContent;
+      b.textContent=ok?"Списано ✓":"Не удалось";
+      setTimeout(function(){b.textContent=old;},1700);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});
+    }else{ done(fallbackCopy(text)); }
+  });
+})();
+</script>
+
+
+</body>
+</html>

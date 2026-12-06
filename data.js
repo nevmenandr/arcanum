@@ -148,7 +148,9 @@ const libraryData = {
                         "Древнеарамейский": "חוזה עם התהום",
                         "Язык Демонов-Юристов": "⸸≡⸸ ≡ ⸸≡⸸"
                     },
-                    condition: "Читается с пером в руке. Любая подпись в книге считается действительной. Хранится в сейфе с семью замками."
+                    condition: "Читается с пером в руке. Любая подпись в книге считается действительной. Хранится в сейфе с семью замками.",
+                    hasSeparatePage: true,
+                    pageUrl: "books/contractus-abysso.html"
                 },
                 {
                     id: 10,
@@ -1257,6 +1259,7 @@ const libraryData = {
                     title: "Фонетика Озёр и Лесных Ручьёв",
                     description: "о том, как вода запоминает слова, брошенные в неё слишком давно, и произносит их при высыхании",
                     cover: "📘",
+                    coverImage: "images/phonetica-lacuum.png",
                     languages: {
                         "Латынь": "Phonetica Lacuum et Rivorum Silvestrium",
                         "Язык Вод": "∿≈≋≈∿ ⌇⎮⌇⎮⌇",
@@ -1270,6 +1273,7 @@ const libraryData = {
                     title: "Пунктуация Снов",
                     description: "где в сновидении ставить запятую, чтобы не проснуться не тем, кем заснул",
                     cover: "📗",
+                    coverImage: "images/punctatio-somniorum.png",
                     languages: {
                         "Латынь": "Punctatio Somniorum",
                         "Язык Сновидцев": "✧∘○∘✧ ∘○∘ ✧∘○∘✧",
@@ -1284,6 +1288,7 @@ const libraryData = {
                     title: "Падежи Судьбы",
                     description: "грамматика причинности: почему ошибка в окончании меняет прошлое",
                     cover: "📙",
+                    coverImage: "images/casus-fati.png",
                     languages: {
                         "Латынь": "Casus Fati",
                         "Язык Оракулов": "⌛≡⌛ ≡ ⌛≡⌛",
@@ -1299,6 +1304,7 @@ const libraryData = {
                     title: "О Письменах, Которые Читают Читающего",
                     description: "живые тексты, переписывающие того, кто держит книгу",
                     cover: "📕",
+                    coverImage: "images/de-scripturis-lectorem-legentibus.png",
                     languages: {
                         "Латынь": "De Scripturis Lectorem Legentibus",
                         "Язык Живых Письмён": "◇△○ ✕ ◇△○",
@@ -1313,6 +1319,7 @@ const libraryData = {
                     title: "Заметки Ксель-Уттара о Языке Корней",
                     description: "выцарапаны шипами на изнанке листа; читаются только тем, кто уже пустил корни",
                     cover: "📗",
+                    coverImage: "images/notae-xel-uttar-radicum.png",
                     languages: {
                         "Латынь": "Notae Xel-Uttar de Lingua Radicum",
                         "Язык Корней": "🌱≡🌱 ≡ 🌱≡🌱",
@@ -1337,6 +1344,7 @@ const libraryData = {
                     title: "Тезаурус Кшар-Вез",
                     description: "множественное число создаёт не копии вещи, а несколько равноправных оригиналов",
                     cover: "📗",
+                    coverImage: "images/thesaurus-numeri.png",
                     languages: {
                         "Латынь": "Thesaurus Numeri",
                         "Язык Счёта": "UNUM / MULTA / EODEM",
@@ -1352,6 +1360,7 @@ const libraryData = {
                     title: "Странствующее Ударение",
                     description: "ударения кочуют по слогам каждую ночь; не поспевший за ними читатель остаётся со словом-обрубком",
                     cover: "📙",
+                    coverImage: "images/accentus-peregrinus.png",
                     languages: {
                         "Латынь": "Accentus Peregrinus",
                         "Язык Слогов": "ˈ∿ ⌇́ ⌇̀",
@@ -1368,6 +1377,7 @@ const libraryData = {
                     title: "Тезаурус Гхай-Рэтт",
                     description: "синонимы, которых нельзя заменять: каждая подмена заменяет сам предмет",
                     cover: "📗",
+                    coverImage: "images/thesaurus-ghai-rett.png",
                     languages: {
                         "Латынь": "Thesaurus Ghai-Rett",
                         "Язык Синонимов": "≡≠≡ ≡ ≡≡≠",
@@ -1386,6 +1396,7 @@ const libraryData = {
                     title: "Двойственное Число",
                     description: "грамматика двоих: названные во двойственном числе уже не разъединяются",
                     cover: "📕",
+                    coverImage: "images/grammatica-dualis.png",
                     languages: {
                         "Латынь": "Grammatica Dualis",
                         "Язык Пар": "⌇⌇≡⌇⌇ ≡ ⌇≡"
@@ -1408,6 +1419,7 @@ const libraryData = {
                     title: "Буквальная Метафора",
                     description: "словарь переносных значений, которые переносятся вместе с вещами",
                     cover: "📒",
+                    coverImage: "images/metaphora-litteralis.png",
                     languages: {
                         "Латынь": "Metaphora Litteralis",
                         "Язык Переносов": "⇥⌇⇥ ≡ ⌇⇥⇥"
@@ -1441,6 +1453,7 @@ const libraryData = {
                     title: "Евхологий Дхун-Ша", 
                     description: "благословения, которые действуют, только если их прервали на полуслове", 
                     cover: "📒", 
+                    coverImage: "images/euchologium-dhun-sha.png",
                     languages: { 
                         "Латынь": "Euchologium Dhun-Sha", 
                         "Язык Обрывов": "⸸⌕⸸ ≡ ⌕" 
@@ -1461,6 +1474,7 @@ const libraryData = {
                     title: "Порядок Открытия",
                     description: "как открывать архив: всегда в порядке, обратном порядку закрывшего; нарушивший уносит из зала не свою папку — и не сразу это замечает",
                     cover: "📓",
+                    coverImage: "images/ordo-apertionis.png",
                     languages: {
                         "Латынь": "Ordo Apertionis",
                         "Арамейский": "סדר פתחא",
@@ -1473,6 +1487,7 @@ const libraryData = {
                     title: "Срок Истечения Записи",
                     description: "у каждой записи есть срок годности: страница, прочитанная после него, говорит не то, что на ней написано, а имя того, кто её заполнил",
                     cover: "📔",
+                    coverImage: "images/tempus-exitus-notationis.png",
                     languages: {
                         "Латынь": "Tempus Exitus Notationis",
                         "Сирийский": "ܙܒܢܐ ܕܫܘܠܡܐ ܕܟܬܒܐ",
@@ -1497,6 +1512,7 @@ const libraryData = {
                     title: "Каталог Отсутствующих", 
                     description: "каталог книг, которых в библиотеке нет; карточка, вырванная из него, к утру стоит на полке", 
                     cover: "📓", 
+                    coverImage: "images/catalogus-absentium.png",
                     languages: { 
                         "Латынь": "Catalogus Absentium", 
                         "Сирийский": "ܟܬܒܐ ܕܠܐ ܐܝܬܘܗܝ", 

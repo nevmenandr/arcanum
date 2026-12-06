@@ -946,6 +946,7 @@ const libraryData = {
                     id: 61,
                     title: "Синтаксис Заклинаний: Почему Порядок Слов Убивает",
                     cover: "📕",
+                    coverImage: "images/syntax-incantationum.png",
                     languages: {
                         "Латынь": "Syntax Incantationum: Cur Ordo Verborum Occidit",
                         "Древневерхненемецкий": "Eiris sazun idisi", 
@@ -959,6 +960,7 @@ const libraryData = {
                     title: "О Глаголах, Которые Меняют Прошлое",
                     description: "времена, которых нет в обычной речи",
                     cover: "📘",
+                    coverImage: "images/de-verbis-praeteritum-mutantibus.png",
                     languages: {
                         "Латынь": "De Verbis Praeteritum Mutantibus",
                         "Аккадский": "iparras", 
@@ -972,6 +974,7 @@ const libraryData = {
                     title: "Трактат о Повелительном Наклонении в Языке Богов",
                     description: "практическое руководство по переводу с человеческого на божественный",
                     cover: "📗",
+                    coverImage: "images/tractatus-de-modo-imperativo.png",
                     languages: {
                         "Латынь": "Tractatus de Modo Imperativo in Lingua Deorum",
                         "Язык Богов": "⸸-VOK ⸸-IMPERA ⸸-DEORUM",
@@ -987,6 +990,7 @@ const libraryData = {
                     title: "Риторика Проклятий",
                     description: "как построить фразу, которую нельзя отменить",
                     cover: "📙",
+                    coverImage: "images/rhetorica-maledictionum.png",
                     languages: {
                         "Латынь": "Rhetorica Maledictionum",
                         "Древнеарабский": "qāla ʿalā", 
@@ -999,6 +1003,7 @@ const libraryData = {
                     title: "О Словах-Ключах и Словах-Замках",
                     description: "классификация лексики по функции",
                     cover: "📕",
+                    coverImage: "images/de-verbis-clavibus-et-verbis-seris.png",
                     languages: {
                         "Латынь": "De Verbis-Clavibus et Verbis-Seris",
                         "Древнеисландский": "rún", 
@@ -1021,6 +1026,7 @@ const libraryData = {
                     id: 66,
                     title: "О Чернилах из Крови и Их Влиянии на Смысл",
                     cover: "📙",
+                    coverImage: "images/de-atramento-sanguineo.png",
                     languages: {
                         "Латынь": "De Atramento Sanguineo et eius Vi in Sensum",
                         "Энохианский": "ZODACADA, VEDAR, ZIRACAH", 
@@ -1037,6 +1043,7 @@ const libraryData = {
                     title: "Палеография Забытых Письмён",
                     description: "атлас алфавитов, стёртых из истории",
                     cover: "📘",
+                    coverImage: "images/palaeographia-scripturarum-oblitarum.png",
                     languages: {
                         "Латынь": "Palaeographia Scripturarum Oblitarum",
                         "Линейное письмо А": "𐘀𐘁𐘂 𐘃 𐘀𐘁𐘂", 
@@ -1054,6 +1061,7 @@ const libraryData = {
                     title: "Трактат о Буквах, Которые Дышат",
                     description: "о живых письменах",
                     cover: "📗",
+                    coverImage: "images/tractatus-de-litteris-spirantibus.png",
                     languages: {
                         "Латынь": "Tractatus de Litteris Spirantibus",
                         "Древнеегипетский": "𓏏𓈖 𓂋𓏤", 
@@ -1069,6 +1077,7 @@ const libraryData = {
                     id: 69,
                     title: "О Пробелах Между Словами как Носителях Смысла",
                     cover: "📕",
+                    coverImage: "images/de-spatiis-inter-verba.png",
                     languages: {
                         "Латынь": "De Spatiis Inter Verba ut Portatoribus Sensūs",
                         "Эламский": "ku-ti-iš ha-an-ik", 
@@ -1084,6 +1093,7 @@ const libraryData = {
                     id: 70,
                     title: "Каллиграфия Печатей: Как Почерк Выдаёт Колдуна",
                     cover: "📙",
+                    coverImage: "images/calligraphia-signaculorum.png",
                     languages: {
                         "Латынь": "Calligraphia Signaculorum: Quomodo Manus Magum Prodat",
                         "Древнеарабский": "sajʿ kāhin", 
@@ -1109,6 +1119,7 @@ const libraryData = {
                     id: 71,
                     title: "О Невозможности Перевода Истинных Имён",
                     cover: "📕",
+                    coverImage: "images/de-impossibilitate-translationis.png",
                     languages: {
                         "Латынь": "De Impossibilitate Translationis Nominum Verorum",
                         "Древнееврейский": "שם המפורש", 
@@ -1123,6 +1134,7 @@ const libraryData = {
                     id: 72,
                     title: "Трактат об Ошибках Переписчиков, Создавших Новых Богов",
                     cover: "📘",
+                    coverImage: "images/de-erroribus-librariorum.png",
                     languages: {
                         "Латынь": "Tractatus de Erroribus Librariorum Deos Novos Creantium",
                         "Коптский": "ⲧⲁⲣⲁⲡⲓⲥⲧⲉ ⲛⲓⲛⲟⲩⲧⲉ", 
@@ -1137,6 +1149,7 @@ const libraryData = {
                     id: 73,
                     title: "Словарь Ложных Друзей: Слова, Звучащие Одинаково в Разных Мирах",
                     cover: "📗",
+                    coverImage: "images/lexicon-falsorum-amicorum.png",
                     languages: {
                         "Латынь": "Lexicon Falsorum Amicorum",
                         "Авестийский": "daēva", 
@@ -1153,6 +1166,7 @@ const libraryData = {
                     title: "О Том, Как Слухи Становятся Языком",
                     description: "фольклорная магия",
                     cover: "📙",
+                    coverImage: "images/de-rumoribus-in-linguam-versis.png",
                     languages: {
                         "Латынь": "De Rumoribus in Linguam Versis",
                         "Валлийский": "awen drych", 
@@ -1178,6 +1192,7 @@ const libraryData = {
                     title: "Заметки Ксель-Уттара о Языке Деревьев",
                     description: "написаны корой на коре",
                     cover: "📗",
+                    coverImage: "images/notae-xel-uttar-arborum.png",
                     languages: {
                         "Латынь": "Notae Xel-Uttar de Lingua Arborum"
                     },
@@ -1187,6 +1202,7 @@ const libraryData = {
                     id: 76,
                     title: "Письма Вэй-Ло: О Том, Как Учить Языку, Которого Не Знаешь Сам",
                     cover: "📔",
+                    coverImage: "images/epistolae-wei-lo-lingua-ignota.png",
                     languages: {
                         "Латынь": "Epistolae Wei-Lo: De Docenda Lingua Ignota"
                     },
@@ -1196,6 +1212,7 @@ const libraryData = {
                     id: 77,
                     title: "Исповедь Аз-Тархуна: Я Забыл Родной Язык и Остался Жив",
                     cover: "📓",
+                    coverImage: "images/confessio-az-tarhun-oblitus.png",
                     languages: {
                         "Латынь": "Confessio Az-Tarhun: Linguam Patriam Oblitus Sum et Vixi"
                     },

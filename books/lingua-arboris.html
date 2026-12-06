@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Язык Древа: Как Слушать Деревья» — Библиотека Запретных Знаний</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0a1f0a 0%, #1a3a1a 50%, #0d2b0d 100%);
+            color: #d4e4d4;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(15, 30, 15, 0.95);
+            border: 2px solid #3a5a3a;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 60px rgba(60, 120, 60, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            color: #7fb57f;
+            text-shadow: 0 0 20px rgba(127, 181, 127, 0.6);
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #9fc99f;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .cover-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .cover-image {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border: 3px solid #5a8a5a;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(90, 138, 90, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .cover-image:hover {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #8fc98f;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3a5a3a;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #7fb57f;
+            margin: 25px 0 15px 0;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(20, 40, 20, 0.6);
+            border-left: 4px solid #5a8a5a;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #3a5a3a;
+            vertical-align: top;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #7fb57f;
+            width: 200px;
+        }
+
+        .warning {
+            background: rgba(180, 60, 60, 0.2);
+            border: 2px solid #b43c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning::before {
+            content: "⚠️ ";
+            font-size: 1.2em;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #b4d4b4;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 3px solid #5a8a5a;
+            background: rgba(30, 60, 30, 0.4);
+        }
+
+        .quote::before {
+            content: "«";
+            font-size: 1.5em;
+            color: #7fb57f;
+        }
+
+        .quote::after {
+            content: "»";
+            font-size: 1.5em;
+            color: #7fb57f;
+        }
+
+        .commentary {
+            font-size: 0.9em;
+            color: #9fc99f;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(20, 40, 20, 0.5);
+            border-radius: 3px;
+        }
+
+        .commentary::before {
+            content: "Комментарий хранителя: ";
+            font-weight: bold;
+            color: #7fb57f;
+        }
+
+        .toc {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #3a5a5a;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 30px;
+            margin-top: 5px;
+        }
+
+        .toc ul li {
+            font-size: 0.95em;
+            color: #9fc99f;
+        }
+
+        .seal {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(30, 60, 30, 0.5);
+            border: 2px solid #5a8a5a;
+            border-radius: 10px;
+        }
+
+        .seal-symbol {
+            font-size: 3em;
+            color: #7fb57f;
+            text-shadow: 0 0 20px rgba(127, 181, 127, 0.8);
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #3a5a3a;
+            color: #7fb57f;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: #7fb57f;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(30, 60, 30, 0.6);
+            border: 1px solid #5a8a5a;
+            border-radius: 5px;
+        }
+
+        .spreads-section {
+            margin: 40px 0;
+        }
+
+        .spread-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .spread-item {
+            background: rgba(20, 40, 20, 0.6);
+            border: 2px solid #3a5a3a;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .spread-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(90, 138, 90, 0.4);
+        }
+
+        .spread-image {
+            width: 100%;
+            height: auto;
+            border: 2px solid #5a8a5a;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .spread-title {
+            font-size: 1.2em;
+            color: #7fb57f;
+            margin-bottom: 10px;
+        }
+
+        .spread-description {
+            color: #b4d4b4;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .spread-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(30, 60, 30, 0.8);
+            border: 1px solid #5a8a5a;
+            border-radius: 5px;
+            color: #7fb57f;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .spread-link:hover {
+            background: rgba(50, 80, 50, 0.8);
+            text-decoration: none;
+        }
+
+        .prompts-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(10, 25, 10, 0.8);
+            border: 2px dashed #5a8a5a;
+            border-radius: 10px;
+        }
+
+        .prompt-item {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(20, 40, 20, 0.5);
+            border-left: 3px solid #7fb57f;
+            border-radius: 5px;
+        }
+
+        .prompt-title {
+            font-size: 1.1em;
+            color: #7fb57f;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .prompt-text {
+            color: #b4d4b4;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← Вернуться в каталог</a>
+
+        <h1>«Язык Древа: Как Слушать Деревья»</h1>
+        <p class="subtitle">Трактат о речи, которая старше слов, и молчании, которое старше леса</p>
+
+        <div class="cover-container">
+            <img src="images/lingua-arboris.png" alt="Обложка книги «Язык Древа: Как Слушать Деревья»" class="cover-image">
+        </div>
+
+        <div class="section">
+            <h2>📜 Сведения</h2>
+            <table>
+                <tr>
+                    <td>Автор</td>
+                    <td>неизвестен; в приписке назван «тем, кто остался после последнего леса»</td>
+                </tr>
+                <tr>
+                    <td>Год создания</td>
+                    <td>не установлен; кольца на страницах старше бумаги</td>
+                </tr>
+                <tr>
+                    <td>Место создания</td>
+                    <td>дупло старого дуба, который, по описи, всё ещё растёт</td>
+                </tr>
+                <tr>
+                    <td>Язык оригинала</td>
+                    <td>латинь, друидические формулы, знаки языка леса</td>
+                </tr>
+                <tr>
+                    <td>Объём</td>
+                    <td>13 глав, 3 приложения, послесловие на коре</td>
+                </tr>
+                <tr>
+                    <td>Переплёт</td>
+                    <td>кора дуба; на ощупь живая, тёплая, иногда шевелится</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>⚠️ Условия хранения и выдачи</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 8px 0;">🌳 Читается в лесу, в одиночестве. В помещении текст не проступает.</li>
+                <li style="padding: 8px 0;">🌱 После чтения необходимо посадить дерево. Без этого возврат не принимается.</li>
+                <li style="padding: 8px 0;">🌿 Хранится в дупле старого дуба. Извлечение допускается только в безлунную ночь.</li>
+                <li style="padding: 8px 0;">🍃 Страницы нельзя переворачивать быстрее, чем растёт трава под ногами.</li>
+                <li style="padding: 8px 0;">🌲 Нельзя читать в присутствии тех, кто никогда не сажал дерева.</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>Уровень опасности:</strong> Высокий. Категория: необратимое родство с лесом.<br><br>
+            <strong>Побочные эффекты:</strong> ощущение, что деревья узнают вас по шагам; способность понимать шелест листьев как речь; сны о корнях, уходящих в землю; временная потеря голоса после чтения (восстанавливается через 7 дней молчания).<br><br>
+            <strong>Требуемый уровень:</strong> тот, кто уже посадил хотя бы одно дерево и помнит его имя.
+        </div>
+
+        <div class="section">
+            <h2>🏛️ Местоположение в библиотеке</h2>
+            <p>Раздел IV, шкаф лесных трактатов, нижняя полка, между «Остеомантией» (id 14) и «Хроникой Конца» (id 20).</p>
+            <p style="margin-top: 10px;">Хранится в живом дупле, которое перемещается между деревьями библиотеки. Точное местоположение определяется по звуку: если прислушаться, можно услышать, как страницы шуршат внутри коры.</p>
+        </div>
+
+        <div class="section">
+            <h2>🌐 Названия на магических языках</h2>
+            <table>
+                <tr>
+                    <td>Латынь</td>
+                    <td>Lingua Arboris: Quomodo Audire Arbores</td>
+                </tr>
+                <tr>
+                    <td>Друидический</td>
+                    <td>⌘⌘⌘ ≋ ⌘⌘⌘ ≋ ⌘⌘⌘</td>
+                </tr>
+                <tr>
+                    <td>Язык Леса</td>
+                    <td>🌳≡🌳 ≡ 🌳≡🌳</td>
+                </tr>
+                <tr>
+                    <td>Нотация хранителей</td>
+                    <td>корень → ствол → крона → слушатель</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="quote">
+            Дерево не говорит — оно слушает. Тот, кто научился слушать дерево, становится тем, кого слушают другие деревья.
+        </div>
+        <div class="commentary">
+            Здесь «слушают» не означает передачу информации. Это форма признания: дерево, которое слушают, перестаёт быть одиноким и потому начинает расти иначе.
+        </div>
+
+        <div class="section">
+            <h2>📜 Оглавление</h2>
+            <ul class="toc">
+                <li><strong>Предисловие.</strong> О том, кто остался после последнего леса</li>
+                <li><strong>Глава 1.</strong> Почему деревья молчат на людском языке</li>
+                <li><strong>Глава 2.</strong> Корень как орган памяти</li>
+                <li><strong>Глава 3.</strong> Ствол как ось времени</li>
+                <li><strong>Глава 4.</strong> Крона как карта ветров</li>
+                <li><strong>Глава 5.</strong> Кольца как летопись</li>
+                <li><strong>Глава 6.</strong> Как слушать без ушей</li>
+                <li><strong>Глава 7.</strong> О родах деревьев и их наречиях</li>
+                <li><strong>Глава 8.</strong> Дуб: язык закона</li>
+                <li><strong>Глава 9.</strong> Берёза: язык плача</li>
+                <li><strong>Глава 10.</strong> Ива: язык забвения</li>
+                <li><strong>Глава 11.</strong> Сосна: язык молчания</li>
+                <li><strong>Глава 12.</strong> О тех, кто слушал слишком долго</li>
+                <li><strong>Глава 13.</strong> Послесловие на коре</li>
+                <li><strong>Приложения.</strong> Карты священных рощ; словарь корней; ритуал посадки</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Описание книги</h2>
+            <p>«Язык Древа» — трактат, написанный не чернилами, а соком, выступившим на коре старого дуба. Автор неизвестен, но хранители полагают, что им был тот, кто пережил последний лес и научился понимать тех, кто остался. Книга не учит говорить с деревьями — она учит слушать их молчание, которое оказывается речью, если знать, как слушать.</p>
+            <p>Центральная идея трактата состоит в том, что деревья не общаются в человеческом смысле этого слова. Они не передают информацию, не выражают мнения, не отвечают на вопросы. Они просто есть — и в этом «бытии» заключена речь, которую можно услышать, если перестать быть человеком на время слушания.</p>
+            <p>Каждая глава посвящена отдельной части дерева и соответствующему ей аспекту времени: корень — памяти, ствол — настоящему, крона — будущему, кольца — прошлому. Слушатель должен пройти все четыре стадии, прежде чем сможет понять, что дерево сказало — или не сказало.</p>
+        </div>
+
+        <div class="section">
+            <h2>Избранные фрагменты</h2>
+            
+            <h3>Из Главы 6. Как слушать без ушей</h3>
+            <div class="quote">
+                Не прикладывай ухо к стволу: дерево не говорит в воздух. Сядь рядом и закрой глаза. Слушай не звук, а отсутствие звука. Когда тишина станет плотной, как смола, — ты услышишь.
+            </div>
+            <div class="commentary">
+                Здесь «тишина» не означает отсутствие шума. Это особое состояние, в котором лес перестаёт быть местом и становится существом. Те, кто достиг этого состояния, описывают его как «вхождение в кору».
+            </div>
+
+            <h3>Из Главы 8. Дуб: язык закона</h3>
+            <div class="quote">
+                Дуб не спорит. Дуб утверждает. Если ты услышал от дуба вопрос — значит, ты не услышал дуба. Дуб не спрашивает. Дуб знает, и это знание становится законом для тех, кто слушает.
+            </div>
+            <div class="commentary">
+                В раннем списке вместо «знает» стоит «помнит». Разночтение устранено комиссией: оба слова произнесены под дубом, после чего перестали различаться.
+            </div>
+
+            <h3>Из Главы 12. О тех, кто слушал слишком долго</h3>
+            <div class="quote">
+                Есть те, кто слушал деревья так долго, что забыл, как вернуться. Они не умерли — они стали частью леса. Их голоса теперь слышны в шелесте листьев, но понять их могут только те, кто готов остаться навсегда.
+            </div>
+            <div class="commentary">
+                Архивная ведомость содержит имена одиннадцати таких слушателей. Все они значатся пропавшими без вести, однако в лесу, где они слушали, появились деревья, которых раньше не было.
+            </div>
+        </div>
+
+        <div class="spreads-section">
+            <h2>📖 Развороты страниц</h2>
+            <p style="margin-bottom: 20px; color: #b4d4b4;">
+                Ниже представлены фотореалистичные изображения разворотов страниц книги «Язык Древа». 
+                Каждый разворот овеян ореолом таинственности и магической мистики, передавая древнюю мудрость леса.
+            </p>
+
+            <div class="spread-grid">
+                <div class="spread-item">
+                    <img src="images/lingua-arboris-spread-01.png" alt="Разворот 1: Древовидная схема языков" class="spread-image">
+                    <h3 class="spread-title">Разворот I. Древовидная схема языков</h3>
+                    <p class="spread-description">
+                        Страницы из Главы 7 «О родах деревьев и их наречиях». На развороте представлена сложная древовидная схема, 
+                        показывающая родство между различными породами деревьев и их языками. Корни уходят вглубь страницы, 
+                        символизируя древность знания, а ветви расходятся к разным наречиям леса.
+                    </p>
+                    <a href="images/lingua-arboris-spread-01.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/lingua-arboris-spread-02.png" alt="Разворот 2: Руны на коре" class="spread-image">
+                    <h3 class="spread-title">Разворот II. Руны, вырезанные на коре</h3>
+                    <p class="spread-description">
+                        Страницы из Главы 5 «Кольца как летопись». На развороте видны древние руны, вырезанные на коре дерева 
+                        и перенесённые на страницы книги. Символы светятся слабым зелёным светом, словно сохраняя память о лесе, 
+                        в котором они были созданы. Некоторые знаки частично стёрты временем.
+                    </p>
+                    <a href="images/lingua-arboris-spread-02.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/lingua-arboris-spread-03.png" alt="Разворот 3: Ритуал слушания" class="spread-image">
+                    <h3 class="spread-title">Разворот III. Ритуал слушания деревьев</h3>
+                    <p class="spread-description">
+                        Страницы из Главы 6 «Как слушать без ушей». На развороте изображён ритуал слушания деревьев: 
+                        фигура человека, сидящего в позе лотоса под огромным дубом, окружённого светящимися символами. 
+                        Вокруг него — круги, обозначающие слои тишины, через которые нужно пройти, чтобы услышать речь дерева.
+                    </p>
+                    <a href="images/lingua-arboris-spread-03.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/lingua-arboris-spread-04.png" alt="Разворот 4: Карта священных рощ" class="spread-image">
+                    <h3 class="spread-title">Разворот IV. Карта священных рощ</h3>
+                    <p class="spread-description">
+                        Страницы из Приложения А «Карты священных рощ». На развороте представлена древняя карта, 
+                        показывающая расположение священных рощ, где деревья говорят особенно ясно. Карта нарисована 
+                        зелёными чернилами на пергаменте, некоторые участки покрыты мхом, а в углах — символы четырёх сторон света.
+                    </p>
+                    <a href="images/lingua-arboris-spread-04.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>О природе языка деревьев</h2>
+            <p>Хранители спорят о том, является ли «Язык Древа» описанием реального феномена или метафорой единения с природой. Одни полагают, что деревья действительно обладают某种 формой сознания, которую можно воспринять при определённых условиях. Другие считают, что книга описывает не речь деревьев, а изменение сознания слушателя, который начинает воспринимать мир иначе.</p>
+            <p>Третья гипотеза, наиболее тревожная, предполагает, что деревья не говорят, но слушают — и те, кто проводит слишком много времени в их обществе, постепенно забывают человеческий язык, заменяя его молчанием леса.</p>
+            <p>Ни одна из гипотез не может быть подтверждена или опровергнута, поскольку все, кто достиг достаточного уровня понимания, отказались возвращаться, чтобы рассказать о своём опыте.</p>
+        </div>
+
+        <div class="seal">
+            <h2>🌳 Печать допуска</h2>
+            <div class="seal-symbol">🌳 ≡ 🌳</div>
+            <p><strong>Читается в лесу, в одиночестве.</strong><br>
+            После чтения необходимо посадить дерево.<br>
+            Хранится в дупле старого дуба.<br>
+            Выдаётся только после полуночи и только левой рукой.</p>
+        </div>
+
+        <div class="footer">
+            <p>© Хранители Библиотеки Запретных Знаний · Раздел IV · том XIX</p>
+            <p>Читатель несёт личную ответственность за последствия прочтения.</p>
+            <p style="margin-top: 10px; font-style: italic;">
+                «Если ты слышишь, как деревья говорят с тобой, — значит, ты уже не совсем человек.<br>
+                Если ты слышишь, как деревья молчат, — значит, ты ещё можешь вернуться.»
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Грамматика Тишины» — Библиотека Запретных Знаний</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1e 100%);
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 20, 35, 0.95);
+            border: 2px solid #4a4a6a;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 60px rgba(100, 100, 180, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            color: #b8b8d4;
+            text-shadow: 0 0 20px rgba(184, 184, 212, 0.6);
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #9a9ab8;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .cover-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .cover-image {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border: 3px solid #6a6a8a;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(106, 106, 138, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .cover-image:hover {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #a8a8c8;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a4a6a;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #b8b8d4;
+            margin: 25px 0 15px 0;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 50, 0.6);
+            border-left: 4px solid #6a6a8a;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #4a4a6a;
+            vertical-align: top;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #b8b8d4;
+            width: 200px;
+        }
+
+        .warning {
+            background: rgba(180, 60, 60, 0.2);
+            border: 2px solid #b43c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning::before {
+            content: "⚠️ ";
+            font-size: 1.2em;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #c8c8e0;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 3px solid #6a6a8a;
+            background: rgba(40, 40, 60, 0.4);
+        }
+
+        .quote::before {
+            content: "«";
+            font-size: 1.5em;
+            color: #b8b8d4;
+        }
+
+        .quote::after {
+            content: "»";
+            font-size: 1.5em;
+            color: #b8b8d4;
+        }
+
+        .commentary {
+            font-size: 0.9em;
+            color: #9a9ab8;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(30, 30, 50, 0.5);
+            border-radius: 3px;
+        }
+
+        .commentary::before {
+            content: "Комментарий хранителя: ";
+            font-weight: bold;
+            color: #b8b8d4;
+        }
+
+        .toc {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #4a4a6a;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 30px;
+            margin-top: 5px;
+        }
+
+        .toc ul li {
+            font-size: 0.95em;
+            color: #9a9ab8;
+        }
+
+        .seal {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(40, 40, 60, 0.5);
+            border: 2px solid #6a6a8a;
+            border-radius: 10px;
+        }
+
+        .seal-symbol {
+            font-size: 3em;
+            color: #b8b8d4;
+            text-shadow: 0 0 20px rgba(184, 184, 212, 0.8);
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #4a4a6a;
+            color: #9a9ab8;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: #b8b8d4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(40, 40, 60, 0.6);
+            border: 1px solid #6a6a8a;
+            border-radius: 5px;
+        }
+
+        .spreads-section {
+            margin: 40px 0;
+        }
+
+        .spread-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .spread-item {
+            background: rgba(30, 30, 50, 0.6);
+            border: 2px solid #4a4a6a;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .spread-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(106, 106, 138, 0.4);
+        }
+
+        .spread-image {
+            width: 100%;
+            height: auto;
+            border: 2px solid #6a6a8a;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .spread-title {
+            font-size: 1.2em;
+            color: #b8b8d4;
+            margin-bottom: 10px;
+        }
+
+        .spread-description {
+            color: #c8c8e0;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .spread-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(40, 40, 60, 0.8);
+            border: 1px solid #6a6a8a;
+            border-radius: 5px;
+            color: #b8b8d4;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .spread-link:hover {
+            background: rgba(60, 60, 80, 0.8);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← Вернуться в каталог</a>
+
+        <h1>«Грамматика Тишины»</h1>
+        <p class="subtitle">Трактат о том, почему молчание имеет падежи и склонения, и как правильно склоняться в безмолвии</p>
+
+        <div class="cover-container">
+            <img src="images/grammatica-silentii.png" alt="Обложка книги «Грамматика Тишины»" class="cover-image">
+        </div>
+
+        <div class="section">
+            <h2>📜 Сведения</h2>
+            <table>
+                <tr>
+                    <td>Автор</td>
+                    <td>неизвестен; в приписке назван «тем, кто говорил только молчанием»</td>
+                </tr>
+                <tr>
+                    <td>Год создания</td>
+                    <td>не установлен; страницы старше чернил, которыми на них написано</td>
+                </tr>
+                <tr>
+                    <td>Место создания</td>
+                    <td>монастырь без колоколов, где звонят тишиной</td>
+                </tr>
+                <tr>
+                    <td>Язык оригинала</td>
+                    <td>латынь, церковнославянский, язык склонений, наречие грамматистов</td>
+                </tr>
+                <tr>
+                    <td>Объём</td>
+                    <td>7 падежей тишины, 3 склонения безмолвия, 12 таблиц соответствий</td>
+                </tr>
+                <tr>
+                    <td>Переплёт</td>
+                    <td>серо-синяя кожа; на ощупь прохладная, как камень в тени</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>⚠️ Условия хранения и выдачи</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 8px 0;">🜔 Выдаётся с крупинкой соли из солонки, в которой соли не было.</li>
+                <li style="padding: 8px 0;">🔇 Читается только в помещении, где остановились все часы.</li>
+                <li style="padding: 8px 0;">🕯 Читается только при свече, зажжённой от другой книги.</li>
+                <li style="padding: 8px 0;">🌫 Читается только в тумане или в дыму.</li>
+                <li style="padding: 8px 0;">🧵 Страницы разрешается переворачивать только нитяной закладкой.</li>
+                <li style="padding: 8px 0;">🪶 Требует писчего пера из птицы, никогда не летавшей.</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>Уровень опасности:</strong> Высокий. Категория: необратимое погружение в безмолвие.<br><br>
+            <strong>Побочные эффекты:</strong> ощущение, что слова стали тяжелее; способность слышать тишину между ударами сердца; сны о комнатах, где всё покрыто пылью, но пыль не оседает; временная потеря голоса после чтения (восстанавливается через 7 дней молчания).<br><br>
+            <strong>Требуемый уровень:</strong> тот, кто уже молчал дольше, чем говорил.
+        </div>
+
+        <div class="section">
+            <h2>🏛️ Местоположение в библиотеке</h2>
+            <p>Раздел IX, шкаф безмолвных трактатов, верхняя полка, между «Трактатом об Именах, Которые Нельзя Записать» (id 52) и «Азбукой До-Речи» (id 53).</p>
+            <p style="margin-top: 10px;">Хранится в футляре из дерева, которое никогда не росло. Точное местоположение определяется по отсутствию звука: если прислушаться, можно услышать, как книга не шумит.</p>
+        </div>
+
+        <div class="section">
+            <h2>🌐 Названия на магических языках</h2>
+            <table>
+                <tr>
+                    <td>Латынь</td>
+                    <td>Grammatica Silentii</td>
+                </tr>
+                <tr>
+                    <td>Язык Склонений</td>
+                    <td>⧉⧉⧉ ⧉ ⧉⧉⧉</td>
+                </tr>
+                <tr>
+                    <td>Церковнославянский</td>
+                    <td>Грамматїа Молчанїѧ</td>
+                </tr>
+                <tr>
+                    <td>Наречие Грамматистов</td>
+                    <td>⍽⍽⍽ ⍽ ⍽⍽⍽</td>
+                </tr>
+                <tr>
+                    <td>Нотация хранителей</td>
+                    <td>звук → пауза → тишина → склонение</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="quote">
+            Тишина не есть отсутствие звука. Тишина есть присутствие того, что могло бы звучать, но не стало.
+        </div>
+        <div class="commentary">
+            Здесь «присутствие» не означает нахождение в пространстве. Это форма ожидания, в котором ожидаемое уже произошло, но не проявилось.
+        </div>
+
+        <div class="section">
+            <h2>📜 Оглавление</h2>
+            <ul class="toc">
+                <li><strong>Предисловие.</strong> О том, кто говорил только молчанием</li>
+                <li><strong>Часть I. Падежи тишины</strong>
+                    <ul>
+                        <li>Глава 1. Именительный: тишина как субъект</li>
+                        <li>Глава 2. Родительный: тишина отсутствующего звука</li>
+                        <li>Глава 3. Дательный: тишина, данная кому-то</li>
+                        <li>Глава 4. Винительный: тишина как объект внимания</li>
+                        <li>Глава 5. Творительный: тишина, производимая безмолвием</li>
+                        <li>Глава 6. Предложный: тишина о чём-то</li>
+                        <li>Глава 7. Звательный: тишина, к которой обращаются</li>
+                    </ul>
+                </li>
+                <li><strong>Часть II. Склонения безмолвия</strong>
+                    <ul>
+                        <li>Глава 8. Первое склонение: безмолвие вещей</li>
+                        <li>Глава 9. Второе склонение: безмолвие людей</li>
+                        <li>Глава 10. Третье склонение: безмолвие богов</li>
+                    </ul>
+                </li>
+                <li><strong>Часть III. Таблицы соответствий</strong>
+                    <ul>
+                        <li>Глава 11. О связи между паузой и молчанием</li>
+                        <li>Глава 12. О том, как звук становится тишиной</li>
+                        <li>Глава 13. О возвратных формах безмолвия</li>
+                    </ul>
+                </li>
+                <li><strong>Приложения.</strong> Словарь непроизнесённых слов; ритуал вхождения в тишину</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Описание книги</h2>
+            <p>«Грамматика Тишины» — трактат, написанный не чернилами, а отсутствием чернил на страницах, которые должны были быть заполнены. Автор неизвестен, но хранители полагают, что им был тот, кто достиг такого уровня молчания, что его слова стали неотличимы от его безмолвия.</p>
+            <p>Центральная идея трактата состоит в том, что тишина не является простым отсутствием звука. Она имеет собственную грамматику, собственные падежи и склонения, собственные правила согласования. Тот, кто хочет понять тишину, должен научиться склонять её, как склоняют существительные.</p>
+            <p>Каждая глава посвящена отдельному падежу тишины или склонению безмолвия. Читатель должен пройти все семь падежей и три склонения, прежде чем сможет понять, что тишина сказала — или не сказала.</p>
+        </div>
+
+        <div class="section">
+            <h2>Избранные фрагменты</h2>
+            
+            <h3>Из Главы 2. Родительный: тишина отсутствующего звука</h3>
+            <div class="quote">
+                Тишина родительного падежа — это тишина того, что могло бы звучать, но не стало. Это не отсутствие звука, а отсутствие возможности звука. Когда ты слышишь такую тишину, ты слышишь не то, чего нет, а то, что могло бы быть.
+            </div>
+            <div class="commentary">
+                В раннем списке вместо «возможности» стоит «памяти». Разночтение устранено комиссией: оба слова произнесены в тишине, после чего перестали различаться.
+            </div>
+
+            <h3>Из Главы 7. Звательный: тишина, к которой обращаются</h3>
+            <div class="quote">
+                Не всякая тишина отвечает на зов. Тишина звательного падежа — это та, к которой можно обратиться, но которая не обязана отвечать. Если тишина ответила, это не тишина, а эхо, притворяющееся тишиной.
+            </div>
+            <div class="commentary">
+                Архивная ведомость содержит одиннадцать случаев, когда тишина ответила. Все одиннадцать свидетелей утверждали, что тишина не отвечала, но они услышали ответ.
+            </div>
+
+            <h3>Из Главы 10. Третье склонение: безмолвие богов</h3>
+            <div class="quote">
+                Безмолвие богов не есть отсутствие речи. Это речь, произнесённая на языке, который люди не могут услышать, потому что он состоит из тишины. Боги говорят тишиной, и те, кто научился склонять тишину, могут понять, что боги сказали.
+            </div>
+            <div class="commentary">
+                Хранители спорят о том, является ли это утверждение метафорой или буквальным описанием. Те, кто достиг третьего склонения, не возвращаются, чтобы рассказать.
+            </div>
+        </div>
+
+        <div class="spreads-section">
+            <h2>📖 Развороты страниц</h2>
+            <p style="margin-bottom: 20px; color: #c8c8e0;">
+                Ниже представлены фотореалистичные изображения разворотов страниц книги «Грамматика Тишины». 
+                Каждый разворот овеян ореолом таинственности и магической мистики, передавая древнюю мудрость безмолвия.
+            </p>
+
+            <div class="spread-grid">
+                <div class="spread-item">
+                    <img src="images/grammatica-silentii-spread-01.png" alt="Разворот 1: Таблица склонений тишины" class="spread-image">
+                    <h3 class="spread-title">Разворот I. Таблица склонений тишины</h3>
+                    <p class="spread-description">
+                        Страницы из Части I «Падежи тишины». На развороте представлена сложная таблица склонений, 
+                        показывающая семь падежей тишины и их соответствия. Строки таблицы уходят вглубь страницы, 
+                        символизируя глубину безмолвия, а столбцы расходятся к разным формам тишины.
+                    </p>
+                    <a href="images/grammatica-silentii-spread-01.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/grammatica-silentii-spread-02.png" alt="Разворот 2: Звуковые волны, переходящие в тишину" class="spread-image">
+                    <h3 class="spread-title">Разворот II. Звуковые волны, переходящие в тишину</h3>
+                    <p class="spread-description">
+                        Страницы из Главы 12 «О том, как звук становится тишиной». На развороте видны древние диаграммы, 
+                        показывающие, как звуковые волны постепенно затухают и превращаются в тишину. Символы светятся 
+                        слабым серебристым светом, словно сохраняя память о звуке, который когда-то был.
+                    </p>
+                    <a href="images/grammatica-silentii-spread-02.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/grammatica-silentii-spread-03.png" alt="Разворот 3: Ритуал вхождения в тишину" class="spread-image">
+                    <h3 class="spread-title">Разворот III. Ритуал вхождения в тишину</h3>
+                    <p class="spread-description">
+                        Страницы из Приложения «Ритуал вхождения в тишину». На развороте изображён ритуал вхождения в тишину: 
+                        фигура человека, сидящего в позе медитации в комнате, где все часы остановлены, окружённого светящимися 
+                        символами. Вокруг него — круги, обозначающие слои тишины, через которые нужно пройти.
+                    </p>
+                    <a href="images/grammatica-silentii-spread-03.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/grammatica-silentii-spread-04.png" alt="Разворот 4: Карта безмолвных мест" class="spread-image">
+                    <h3 class="spread-title">Разворот IV. Карта безмолвных мест</h3>
+                    <p class="spread-description">
+                        Страницы из Приложения «Словарь непроизнесённых слов». На развороте представлена древняя карта, 
+                        показывающая расположение безмолвных мест, где тишина особенно густа и чиста. Карта нарисована 
+                        серебряными чернилами на пергаменте, некоторые участки покрыты пылью, а в углах — символы четырёх сторон света.
+                    </p>
+                    <a href="images/grammatica-silentii-spread-04.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+
+                <div class="spread-item">
+                    <img src="images/grammatica-silentii-spread-05.png" alt="Разворот 5: Формулы молчания" class="spread-image">
+                    <h3 class="spread-title">Разворот V. Формулы молчания</h3>
+                    <p class="spread-description">
+                        Страницы из Части III «Таблицы соответствий». На развороте представлены сложные формулы, 
+                        показывающие взаимосвязь между звуком, паузой и тишиной. Формулы написаны на языке склонений 
+                        и наречии грамматистов, с пояснениями на латыни. Некоторые символы частично стёрты временем.
+                    </p>
+                    <a href="images/grammatica-silentii-spread-05.png" target="_blank" class="spread-link">Открыть изображение ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>О природе тишины</h2>
+            <p>Хранители спорят о том, является ли «Грамматика Тишины» описанием реального феномена или метафорой единения с безмолвием. Одни полагают, что тишина действительно обладает собственной грамматикой, которую можно воспринять при определённых условиях. Другие считают, что книга описывает не грамматику тишины, а изменение сознания слушателя, который начинает воспринимать мир иначе.</p>
+            <p>Третья гипотеза, наиболее тревожная, предполагает, что тишина не имеет грамматики, но те, кто проводит слишком много времени в её обществе, постепенно забывают человеческий язык, заменяя его безмолвием.</p>
+            <p>Ни одна из гипотез не может быть подтверждена или опровергнута, поскольку все, кто достиг достаточного уровня понимания, отказались возвращаться, чтобы рассказать о своём опыте.</p>
+        </div>
+
+        <div class="seal">
+            <h2>🔇 Печать допуска</h2>
+            <div class="seal-symbol">⧉ ≡ ⧉</div>
+            <p><strong>Выдаётся с крупинкой соли из солонки, в которой соли не было.</strong><br>
+            Читается только в помещении, где остановились все часы.<br>
+            Страницы разрешается переворачивать только нитяной закладкой.<br>
+            Выдаётся только после полуночи и только левой рукой.</p>
+        </div>
+
+        <div class="footer">
+            <p>© Хранители Библиотеки Запретных Знаний · Раздел IX · том LI</p>
+            <p>Читатель несёт личную ответственность за последствия прочтения.</p>
+            <p style="margin-top: 10px; font-style: italic;">
+                «Если ты слышишь, как тишина говорит с тобой, — значит, ты уже не совсем человек.<br>
+                Если ты слышишь, как тишина молчит, — значит, ты ещё можешь вернуться.»
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -36,7 +36,9 @@ const libraryData = {
                         "Энохианский": "NABALZOD, LILKIS, ZIRACAH",
                         "Древнегреческий": "Κῶδιξ Σκιῶν"
                     },
-                    condition: "Хранится в абсолютной темноте. Читается только при свете чёрной свечи. Призывы из книги необратимы."
+                    condition: "Хранится в абсолютной темноте. Читается только при свете чёрной свечи. Призывы из книги необратимы.",
+                    hasSeparatePage: true,
+                    pageUrl: "books/codex-umbrarum.html"
                 },
                 {
                     id: 2,
@@ -48,7 +50,9 @@ const libraryData = {
                         "Древнескандинавский": "Salt hvísla: Sjókonur rítar",
                         "Язык Русалок": "∿≈≋≈∿ ⌇⎮⌇⎮⌇"
                     },
-                    condition: "Выдаётся только в полнолуние. Должна касаться воды во время чтения. Страницы нельзя переворачивать правой рукой."
+                    condition: "Выдаётся только в полнолуние. Должна касаться воды во время чтения. Страницы нельзя переворачивать правой рукой.",
+                    hasSeparatePage: true,
+                    pageUrl: "books/susurrus-salis.html"
                 },
                 {
                     id: 3,
@@ -96,7 +100,9 @@ const libraryData = {
                         "Древнекитайский": "月光酊剂：梦的炼金术",
                         "Язык Эльфов": "✧∘○∘✧ ∘○∘ ✧∘○∘✧"
                     },
-                    condition: "Читается только во сне. Пробуждение до окончания чтения приводит к потере фрагментов памяти. Хранится в стеклянной колбе с лунным светом."
+                    condition: "Читается только во сне. Пробуждение до окончания чтения приводит к потере фрагментов памяти. Хранится в стеклянной колбе с лунным светом.",
+                    hasSeparatePage: true,
+                    pageUrl: "books/infusum-lunae.html"
                 },
                 {
                     id: 7,
@@ -338,9 +344,11 @@ const libraryData = {
                     cover: "📓",
                     coverImage: "images/diarius-discipuli.png",
                     languages: {
-                        "Латынь": "Diarius Discipuli: Decem Annorum in Subterraneo"
+                        "Латынь": "Diarius Discipuli: Decem Annorum in Subterraneo",
+                        "Коптский": "ⲡⲓⲇⲓⲁⲣⲓⲟⲛ ⲛⲁⲡⲉ", 
+                        "Наречие Подвалов": "◢◣◢ ◣ ◢◣◢"
                     },
-                    condition: "Страницы написаны углём и слезами. Читать с осторожностью — дневник может начать писать сам."
+                    condition: "📚 Выдаётся с полки, которой нет в ярусе. Страницы написаны углём и слезами. Читать с осторожностью — дневник может начать писать сам."
                 },
                 {
                     id: 23,
@@ -348,7 +356,9 @@ const libraryData = {
                     cover: "📔",
                     coverImage: "images/epistolae-vitae-prioris.png",
                     languages: {
-                        "Латынь": "Epistolae ad Me Ipsum ex Vita Priore"
+                        "Латынь": "Epistolae ad Me Ipsum ex Vita Priore",
+                        "Геэз": "ዘአማርአ ለራስ ዘይትርአ", 
+                        "Язык Чужой Памяти": "⧇⧇⧇ ⧇ ⧇⧇⧇"
                     },
                     condition: "Конверты запечатаны воспоминаниями. Открывать только в одиночестве. Автор писем не помнит, что их писал."
                 },
@@ -358,7 +368,9 @@ const libraryData = {
                     cover: "📓",
                     coverImage: "images/confessio-necromantis.png",
                     languages: {
-                        "Латынь": "Confessio Necromantis: Nolui"
+                        "Латынь": "Confessio Necromantis: Nolui",
+                        "Аккадский": "tamâtu ša mūti", 
+                        "Наречие Мёртвых": "⍂⍂⍂ ⍂ ⍂⍂⍂"
                     },
                     condition: "Читается только в присутствии мёртвых. Мёртвые могут возразить. Возражения записываются на полях."
                 }
@@ -394,7 +406,9 @@ const libraryData = {
                     cover: "📙",
                     coverImage: "images/liber-fuaran.png",
                     languages: {
-                        "Латынь": "Liber Fuaran"
+                        "Латынь": "Liber Fuaran",
+                        "Авестийский": "ātrəm vahištəm", 
+                        "Язык Пламени": "⦿⦿⦿ ⦿ ⦿⦿⦿"
                     },
                     condition: "Читается только в абсолютной темноте. При свете свечи страницы становятся нечитаемыми."
                 },
@@ -405,7 +419,8 @@ const libraryData = {
                     cover: "📜",
                     coverImage: "images/volumen-khar-ulm.png",
                     languages: {
-                        "Латынь": "Volumen Khar-Ulm"
+                        "Латынь": "Volumen Khar-Ulm",
+                        "Пра-иллюминатский": "⨀⨀⨀ ⨀ ⨀⨀⨀"
                     },
                     condition: "Хранится в свинцовом футляре. Развертывание без защитного круга запрещено."
                 },
@@ -416,7 +431,10 @@ const libraryData = {
                     cover: "📘",
                     coverImage: "images/codex-zeraphiel.png",
                     languages: {
-                        "Латынь": "Codex Zeraphiel"
+                        "Латынь": "Codex Zeraphiel",
+                        "Древнеисландский": "þula engla", 
+                        "Исчисление высказываний": "⊢ p → (q → p)", 
+                        "Forth": ": STORM 42 EMIT ;"
                     },
                     condition: "Читается только в грозу. Произнесение имён вне грозы вызывает бурю."
                 },
@@ -427,7 +445,10 @@ const libraryData = {
                     cover: "📗",
                     coverImage: "images/grimorium-mal-tessar.png",
                     languages: {
-                        "Латынь": "Grimorium Mal-Tessar"
+                        "Латынь": "Grimorium Mal-Tessar",
+                        "Этрусский": "𐌠𐌡𐌢 𐌣 𐌠𐌡𐌢", 
+                        "Комбинаторная логика": "S K K x = x", 
+                        "Befunge": "1_@#:"
                     },
                     condition: "После чтения читатель забывает лица всех, кого видел за последний год."
                 },
@@ -438,7 +459,10 @@ const libraryData = {
                     cover: "📕",
                     coverImage: "images/liber-yor-vaal.png",
                     languages: {
-                        "Латынь": "Liber Yor-Vaal"
+                        "Латынь": "Liber Yor-Vaal",
+                        "Древнеармянский": "Ծննդաբանութիւն շուքերուն", 
+                        "Нотация Дийкстры": "if B1 → S1 □ B2 → S2 fi", 
+                        "Mercury": "ancestor(X, Y) :- parent(X, Y)."
                     },
                     condition: "Читается только под лестницей. Тени могут потребовать признания родства."
                 },
@@ -449,7 +473,10 @@ const libraryData = {
                     cover: "📙",
                     coverImage: "images/quadernus-asshu-namtar.png",
                     languages: {
-                        "Латынь": "Quadernus Ashshu-Namtar"
+                        "Латынь": "Quadernus Ashshu-Namtar",
+                        "Пехлевийский": "nāmag ī šāhān", 
+                        "Формальная арифметика": "∀X(X(0) ∧ ∀n(X(n)→X(S n)) → ∀n X(n))", 
+                        "PostScript": "/king {0 dict begin} def"
                     },
                     condition: "Чтение в присутствии правителей запрещено. Может вызвать нежелательные ассоциации."
                 },
@@ -460,7 +487,10 @@ const libraryData = {
                     cover: "📘",
                     coverImage: "images/liber-oikoumena-tla.png",
                     languages: {
-                        "Латынь": "Liber Oikoumena-Tla"
+                        "Латынь": "Liber Oikoumena-Tla",
+                        "Тангутское письмо": "𗁀𗁁𗁂 𗁃 𗁀𗁁𗁂", 
+                        "Нотация Бурбаки": "τx(A)", 
+                        "SQL": "SELECT p.* FROM places p LEFT JOIN maps m ON m.p = p.id WHERE m.id IS NULL"
                     },
                     condition: "Карты меняются при каждом чтении. Никогда не следуй карте в одиночку."
                 },
@@ -471,7 +501,10 @@ const libraryData = {
                     cover: "📜",
                     coverImage: "images/volumen-in-kharib.png",
                     languages: {
-                        "Латынь": "Volumen In-Kharib"
+                        "Латынь": "Volumen In-Kharib",
+                        "Сабейский": "𐩠𐩡𐩢 𐩣 𐩠𐩡𐩢", 
+                        "μ-исчисление": "νX. μY. R(X, Y)", 
+                        "AWK": "/дух/ { print }"
                     },
                     condition: "Пение должно происходить в пустыне. Духи могут потребовать плату."
                 },
@@ -482,7 +515,9 @@ const libraryData = {
                     cover: "📗",
                     coverImage: "images/codex-shen-lo.png",
                     languages: {
-                        "Латынь": "Codex Shen-Lo"
+                        "Латынь": "Codex Shen-Lo",
+                        "Древнегрузинский": "ႠႡႢ Ⴃ ႠႡႢ", 
+                        "Реляционное исчисление": "π_{a,b}(σ_{c=d}(R))"
                     },
                     condition: "Практика без мастера запрещена. Риск застревания в чужом теле."
                 },
@@ -493,7 +528,10 @@ const libraryData = {
                     cover: "📕",
                     coverImage: "images/liber-taru-mannu.png",
                     languages: {
-                        "Латынь": "Liber Taru-Mannu"
+                        "Латынь": "Liber Taru-Mannu",
+                        "Древневерхненемецкий": "uuīh uuīh", 
+                        "Теория типов": "Γ ⊢ t : T", 
+                        "Haskell": "prayer :: IO ()"
                     },
                     condition: "Читается в полной тишине. Ответ приходит через 7 дней молчания."
                 },
@@ -504,7 +542,10 @@ const libraryData = {
                     cover: "📙",
                     coverImage: "images/grimorium-xandriel.png",
                     languages: {
-                        "Латынь": "Grimorium Xandriel"
+                        "Латынь": "Grimorium Xandriel",
+                        "Ведийский": "vācaḥ bandhanam", 
+                        "Переписывание термов": "a(b(x)) → b(a(x))", 
+                        "Perl": "/demon/s//bound/"
                     },
                     condition: "Демоны в книге активны. Чтение без защитного круга опасно."
                 },
@@ -515,7 +556,10 @@ const libraryData = {
                     cover: "📗",
                     coverImage: "images/liber-wei-nara.png",
                     languages: {
-                        "Латынь": "Liber Wei-Nara"
+                        "Латынь": "Liber Wei-Nara",
+                        "Тохарский": "kāntu ṣälyp", 
+                        "Математическая морфология": "ε_B(X)", 
+                        "Lua": "herb = { name = 'воронец' }"
                     },
                     condition: "Травы должны быть собраны лично читателем. Некоторые ядовиты."
                 },
@@ -526,7 +570,10 @@ const libraryData = {
                     cover: "📜",
                     coverImage: "images/volumen-agla-mor.png",
                     languages: {
-                        "Латынь": "Volumen Agla-Mor"
+                        "Латынь": "Volumen Agla-Mor",
+                        "Праиндоевропейский": "*ménos dʰeh₁", 
+                        "Логика Хоара": "{P} c {Q}", 
+                        "sed": "/свидетель/d"
                     },
                     condition: "После применения свидетель забывает всё. Эффект необратим."
                 },
@@ -537,7 +584,10 @@ const libraryData = {
                     cover: "📘",
                     coverImage: "images/codex-ja-hazzu.png",
                     languages: {
-                        "Латынь": "Codex Ja-Hazzu"
+                        "Латынь": "Codex Ja-Hazzu",
+                        "Протоэламское письмо": "⧈⧈⧈ ⧈ ⧈⧈⧈", 
+                        "Datalog": "path(X, Y) :- edge(X, Y).", 
+                        "Erlang": "Pid ! {enter, Body}."
                     },
                     condition: "Разговор с потерянными вещами может привести к их возвращению или к потере чего-то взамен."
                 }
@@ -558,7 +608,10 @@ const libraryData = {
                     cover: "📕",
                     coverImage: "images/apocryphon-nga-shubba.png",
                     languages: {
-                        "Латынь": "Apocryphon Nga-Shubba"
+                        "Латынь": "Apocryphon Nga-Shubba",
+                        "Древнеханаанейский": "ktbʾ ḥdy", 
+                        "Машина Тьюринга": "δ(q0, a) = (q1, b, R)", 
+                        "Whitespace": "␉␉␉ ␊ ␉␉␉"
                     },
                     condition: "Чтение может вызвать возвращение к состоянию до языка."
                 },
@@ -567,18 +620,26 @@ const libraryData = {
                     title: "Трактат Иль-Мерин",
                     description: "о зеркалах, которые помнят больше людей",
                     cover: "📘",
+                    coverImage: "images/tractatus-il-merin.png",
                     languages: {
-                        "Латынь": "Tractatus Il-Merin"
+                        "Латынь": "Tractatus Il-Merin",
+                        "Валлийский": "drych cof", 
+                        "Темпоральная логика": "□(p → ◯p)", 
+                        "Miranda": "mirror x = x"
                     },
-                    condition: "Читается перед зеркалом. Зеркало может показать больше, чем нужно."
+                    condition: "Читается перед зеркалом. Зеркало может показать больше, чем нужно. 🕳️ Возвращается не книга, а её отсутствие: читатель приносит то, чего не брал."
                 },
                 {
                     id: 42,
                     title: "Книга Ур-Халлам",
                     description: "о цене, которую платят за возвращение из мёртвых",
                     cover: "📙",
+                    coverImage: "images/liber-ur-hallam.png",
                     languages: {
-                        "Латынь": "Liber Ur-Hallam"
+                        "Латынь": "Liber Ur-Hallam",
+                        "Гэльский": "aiséirge air ais", 
+                        "Линейная логика": "A ⊸ B", 
+                        "Factor": "[ swap ]"
                     },
                     condition: "Чтение после заката. Возвращение из мёртвых требует эквивалентного обмена."
                 },
@@ -587,8 +648,12 @@ const libraryData = {
                     title: "Свод Эль-Таури",
                     description: "о лестницах, ведущих вниз бесконечно",
                     cover: "📗",
+                    coverImage: "images/codex-el-tauri.png",
                     languages: {
-                        "Латынь": "Codex El-Tauri"
+                        "Латынь": "Codex El-Tauri",
+                        "Корнский": "men an hens", 
+                        "Форсинг": "p ⊩ φ", 
+                        "><> (Fish)": "><>vv<"
                     },
                     condition: "Чтение может вызвать головокружение и ощущение падения."
                 },
@@ -597,8 +662,12 @@ const libraryData = {
                     title: "Книга Аш-Канара",
                     description: "о городах, которые снились только один раз",
                     cover: "📕",
+                    coverImage: "images/liber-ash-kanara.png",
                     languages: {
-                        "Латынь": "Liber Ash-Kanara"
+                        "Латынь": "Liber Ash-Kanara",
+                        "Бретонский": "kêr unwech", 
+                        "Рекурсивные функции": "φ_e ≃ φ_{e'}", 
+                        "Lua": "city = { seen_once = true }"
                     },
                     condition: "Читается только после пробуждения. Города могут попытаться вернуться в сны."
                 },
@@ -607,8 +676,12 @@ const libraryData = {
                     title: "Хроника Мор-Вейн",
                     description: "о народах, исчезнувших без следа",
                     cover: "📙",
+                    coverImage: "images/chronica-mor-vein.png",
                     languages: {
-                        "Латынь": "Chronica Mor-Vein"
+                        "Латынь": "Chronica Mor-Vein",
+                        "Среднеирландский": "tuath díchuir", 
+                        "Булева алгебра": "¬(a ∧ b) = ¬a ∨ ¬b", 
+                        "Deadfish": "i i d s o"
                     },
                     condition: "Чтение может вызвать ощущение принадлежности к исчезнувшему народу."
                 },
@@ -617,8 +690,12 @@ const libraryData = {
                     title: "Кодекс Тиш-Амар",
                     description: "о том, как правильно молчать о тайном",
                     cover: "📘",
+                    coverImage: "images/codex-tish-amar.png",
                     languages: {
-                        "Латынь": "Codex Tish-Amar"
+                        "Латынь": "Codex Tish-Amar",
+                        "Эламский": "ku-ti-iš ha-an-ik", 
+                        "Интуиционистская логика": "¬¬p ⊬ p", 
+                        "INTERCAL": "DO :1 <- #0"
                     },
                     condition: "Читается в тишине. Нарушение тишины во время чтения опасно."
                 }
@@ -637,8 +714,12 @@ const libraryData = {
                     title: "Дневник Ксель-Уттара",
                     description: "записи мага, ставшего деревом",
                     cover: "📗",
+                    coverImage: "images/diarius-xel-uttar.png",
                     languages: {
-                        "Латынь": "Diarius Xel-Uttar"
+                        "Латынь": "Diarius Xel-Uttar",
+                        "Санскрит": "vṛkṣa", 
+                        "Теория типов": "Γ ⊢ x : A", 
+                        "Квенья (эльфийский)": "alda"
                     },
                     condition: "Страницы написаны соком. Читается только в лесу. Автор продолжает расти."
                 },
@@ -647,8 +728,12 @@ const libraryData = {
                     title: "Письма Вэй-Ло к Ученику",
                     description: "наставления о том, как не сойти с ума",
                     cover: "📔",
+                    coverImage: "images/epistolae-wei-lo.png",
                     languages: {
-                        "Латынь": "Epistolae Wei-Lo ad Discipulum"
+                        "Латынь": "Epistolae Wei-Lo ad Discipulum",
+                        "Древнегреческий": "γαλήνη", 
+                        "Формальная арифметика": "S(S(0)) + S(0) = S(S(S(0)))", 
+                        "Эсперанто": "estu forta"
                     },
                     condition: "Письма приходят сами, если ученик в беде. Адресат не выбирается."
                 },
@@ -657,10 +742,14 @@ const libraryData = {
                     title: "Исповедь Аз-Тархуна",
                     description: "о сделке, которую он не заключил",
                     cover: "📓",
+                    coverImage: "images/confessio-az-tarhun.png",
                     languages: {
-                        "Латынь": "Confessio Az-Tarhun"
+                        "Латынь": "Confessio Az-Tarhun",
+                        "Классический арабский": "ʿahd lam yuʿqad", 
+                        "Исчисление высказываний": "⊢ p → p", 
+                        "Идо": "vu esas forta"
                     },
-                    condition: "Читается с закрытыми глазами. Сделка может всё ещё ждать."
+                    condition: "Читается с закрытыми глазами."
                 }
             ]
         },
@@ -677,8 +766,11 @@ const libraryData = {
                     title: "О Первом Слове, Которое Ещё Не Произнесено",
                     description: "гипотеза о языке, существовавшем до дыхания",
                     cover: "📕",
+                    coverImage: "images/de-primo-verbo.png",
                     languages: {
-                        "Латынь": "De Primo Verbo Nondum Pronuntiato"
+                        "Латынь": "De Primo Verbo Nondum Pronuntiato",
+                        "Энохианский": "PRIMOT, VERBOD, NALI, KHE",
+                        "Древнееврейский": "על הדיבור הראשון שעוד לא נאמר", 
                     },
                     condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
                 },
@@ -687,28 +779,40 @@ const libraryData = {
                     title: "Грамматика Тишины",
                     description: "почему молчание имеет падежи и склонения",
                     cover: "📘",
+                    coverImage: "images/grammatica-silentii.png",
                     languages: {
-                        "Латынь": "Grammatica Silentii"
+                        "Латынь": "Grammatica Silentii",
+                        "Язык Склонений": "⧉⧉⧉ ⧉ ⧉⧉⧉",
+                        "Церковнославянский": "Грамматїа Молчанїѧ", 
+                        "Наречие Грамматистов": "⍽⍽⍽ ⍽ ⍽⍽⍽"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🜔 Выдаётся с крупинкой соли из солонки, в которой соли не было."
                 },
                 {
                     id: 52,
                     title: "Трактат об Именах, Которые Нельзя Записать",
                     description: "о письменности без букв",
                     cover: "📗",
+                    coverImage: "images/de-nominibus-non-scribendis.png",
                     languages: {
-                        "Латынь": "Tractatus de Nominibus Non Scribendis"
+                        "Латынь": "Tractatus de Nominibus Non Scribendis",
+                        "Язык Не-Букв": "𓀀𓇳𓀀 𓇳 𓀀𓇳𓀀",
+                        "Огамическое письмо": "᚛ᚃᚓᚄᚇᚓᚄᚏᚏᚏᚏᚏᚏ", 
+                        "Язык Пропущенных Букв": "␣␣␣ ␣ ␣␣␣"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "⚗️ При выдаче взвешивают читателя, не книгу. При возврате он легче ровно на вес прочитанного."
                 },
                 {
                     id: 53,
                     title: "Азбука До-Речи",
                     description: "система знаков, оставленных на камнях до людей",
                     cover: "📙",
+                    coverImage: "images/alphabetum-ante-linguam.png",
                     languages: {
-                        "Латынь": "Alphabetum Ante-Linguam"
+                        "Латынь": "Alphabetum Ante-Linguam",
+                        "Пра-Шумерский": "𒀭𒀀𒀭 𒀀 𒀭𒀀𒀭",
+                        "Угаритский": "𐎀𐎗𐎐𐎚 𐎁𐎈𐎗𐎚", 
+                        "Скальное наречие": "◰◰◰ ◰ ◰◰◰"
                     },
                     condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
                 },
@@ -717,10 +821,14 @@ const libraryData = {
                     title: "О Том, Как Звук Становится Вещью",
                     description: "фонетика материализации",
                     cover: "📕",
+                    coverImage: "images/de-sono-in-rem-verso.png",
                     languages: {
-                        "Латынь": "De Sono in Rem Verso"
+                        "Латынь": "De Sono in Rem Verso",
+                        "Язык Вещих Звуков": "⟊⟊⟊ ⟊ ⟊⟊⟊",
+                        "Санскрит": "शब्दस्य वस्तुत्वम्", 
+                        "Наречие Вещности": "⨍⨍⨍ ⨍ ⨍⨍⨍"
                     },
-                    condition: "Читается вслух только на убывающей луне."
+                    condition: "✍️ Вернуть может не читавший."
                 },
                 {
                     id: 79,
@@ -751,60 +859,78 @@ const libraryData = {
                     title: "Словарь Языка Нга-Шубба",
                     description: "единственный экземпляр; страницы пусты для непосвящённых",
                     cover: "📗",
+                    coverImage: "images/lexicon-linguae-nga-shubba.png",
                     languages: {
-                        "Латынь": "Lexicon Linguae Nga-Shubba"
+                        "Латынь": "Lexicon Linguae Nga-Shubba",
+                        "Древнеарабский": "لسان الكاهن", 
+                        "Наречие Непосвящённых": "◫◩◫ ◩ ◫◩◫"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. 🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🜂 Выдаётся трижды одному и тому же читателю."
                 },
                 {
                     id: 56,
                     title: "Опыт Реконструкции Речи Пепельных Народов",
                     description: "языки, сгоревшие вместе с носителями",
                     cover: "📙",
+                    coverImage: "images/experimentum-cinerum.png",
                     languages: {
-                        "Латынь": "Experimentum Reconstructionis Linguarum Cinerum"
+                        "Латынь": "Experimentum Reconstructionis Linguarum Cinerum",
+                        "Готский": "razda qainons", 
+                        "Язык Утраченных Наречий": "⍋⍋⍋ ⍋ ⍋⍋⍋"
                     },
-                    condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
+                    condition: "🌌 Читается в тени, отброшенной не читателем. Тень переворачивает страницы за него."
                 },
                 {
                     id: 57,
                     title: "Трактат Иль-Мерин о Зеркальной Речи",
                     description: "как читать слова наоборот, чтобы они сбывались",
                     cover: "📘",
+                    coverImage: "images/tractatus-il-merin-speculari.png",
                     languages: {
-                        "Латынь": "Tractatus Il-Merin de Lingua Speculari"
+                        "Латынь": "Tractatus Il-Merin de Lingua Speculari",
+                        "Финикийский": "𐤋𐤔𐤍 𐤇𐤋𐤐", 
+                        "Наречие Обратного Чтения": "⟳⟳⟳ ⟳ ⟳⟳⟳"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🜁 Чёрная стадия: страница чернеет, пока её читают."
                 },
                 {
                     id: 58,
                     title: "Корнесловие Кхар-Ульм",
                     description: "этимология имён, запирающих двери",
                     cover: "📕",
+                    coverImage: "images/etymologia-khar-ulm.png",
                     languages: {
-                        "Латынь": "Etymologia Khar-Ulm"
+                        "Латынь": "Etymologia Khar-Ulm",
+                        "Хеттский": "ḫalugaš išḫaš", 
+                        "Язык Запертых Имён": "⧆⧆⧆ ⧆ ⧆⧆⧆"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🜍 Три принципа: прочитанное улетучивается, непрочитанное горит, остаётся то, чего не читали."
                 },
                 {
                     id: 59,
                     title: "О Языке, На Котором Говорят Мёртвые во Сне",
                     description: "записи с чужих слов",
                     cover: "📗",
+                    coverImage: "images/de-lingua-mortuorum-in-somnis.png",
                     languages: {
-                        "Латынь": "De Lingua Mortuorum in Somnis"
+                        "Латынь": "De Lingua Mortuorum in Somnis",
+                        "Древнеегипетский": "𓊖𓏏𓀀 𓄿𓈖𓀀", 
+                        "Наречие Чужого Слова": "◦◦◦ ◦ ◦◦◦"
                     },
-                    condition: "🍂 Читается только осенью северного полушария. 🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "♈ Читается не под своим знаком Зодиака: выдача под знаком читателя невозможна."
                 },
                 {
                     id: 60,
                     title: "Запретная Морфология: Склонение Демонических Имён",
                     description: "ошибка в падеже стоит души",
                     cover: "📙",
+                    coverImage: "images/morphologia-prohibita.png",
                     languages: {
-                        "Латынь": "Morphologia Prohibita: Declinatio Nominum Daemoniacorum"
+                        "Латынь": "Morphologia Prohibita: Declinatio Nominum Daemoniacorum",
+                        "Энохианский": "MORPHOL, DECLIN, DAEMON-NAH", 
+                        "Язык Склонённых Имён": "⨁⨁⨁ ⨁ ⨁⨁⨁"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🔢 Читается, пока страниц простое число."
                 }
             ]
         },
@@ -821,9 +947,12 @@ const libraryData = {
                     title: "Синтаксис Заклинаний: Почему Порядок Слов Убивает",
                     cover: "📕",
                     languages: {
-                        "Латынь": "Syntax Incantationum: Cur Ordo Verborum Occidit"
+                        "Латынь": "Syntax Incantationum: Cur Ordo Verborum Occidit",
+                        "Древневерхненемецкий": "Eiris sazun idisi", 
+                        "Комбинаторная логика": "S K K x = x", 
+                        "Клингон": "tlhIngan Hol"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🧮 Делится поровну на всех читателей — без остатка."
                 },
                 {
                     id: 62,
@@ -831,7 +960,10 @@ const libraryData = {
                     description: "времена, которых нет в обычной речи",
                     cover: "📘",
                     languages: {
-                        "Латынь": "De Verbis Praeteritum Mutantibus"
+                        "Латынь": "De Verbis Praeteritum Mutantibus",
+                        "Аккадский": "iparras", 
+                        "Темпоральная логика": "P p", 
+                        "Новояз": "doubleplusungood"
                     },
                     condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
                 },
@@ -856,9 +988,11 @@ const libraryData = {
                     description: "как построить фразу, которую нельзя отменить",
                     cover: "📙",
                     languages: {
-                        "Латынь": "Rhetorica Maledictionum"
+                        "Латынь": "Rhetorica Maledictionum",
+                        "Древнеарабский": "qāla ʿalā", 
+                        "Линейная логика": "A ⊸ B", "Ложбан": "mabla"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "♫ Нота — страница без номера: взятая не звучит, звучавшая не взята."
                 },
                 {
                     id: 65,
@@ -866,9 +1000,12 @@ const libraryData = {
                     description: "классификация лексики по функции",
                     cover: "📕",
                     languages: {
-                        "Латынь": "De Verbis-Clavibus et Verbis-Seris"
+                        "Латынь": "De Verbis-Clavibus et Verbis-Seris",
+                        "Древнеисландский": "rún", 
+                        "Секвенциальное исчисление": "A, A → B ⊢ B", 
+                        "Токипона": "toki pona"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🪦 Берут все, кто в зале. Возвращает одна — та, кого не было в зале."
                 }
             ]
         },
@@ -885,7 +1022,13 @@ const libraryData = {
                     title: "О Чернилах из Крови и Их Влиянии на Смысл",
                     cover: "📙",
                     languages: {
-                        "Латынь": "De Atramento Sanguineo et eius Vi in Sensum"
+                        "Латынь": "De Atramento Sanguineo et eius Vi in Sensum",
+                        "Энохианский": "ZODACADA, VEDAR, ZIRACAH", 
+                        "Шумерский": "𒀭𒊩𒌆 𒀭𒂗𒆤", 
+                        "Лувийский": "ta-ru-wa-li", 
+                        "Пиктский": "⧈⧈⧈ ⧈ ⧈⧈⧈", 
+                        "Категориальная грамматика": "A/(B\\C)", 
+                        "Волапюк": "pük"
                     },
                     condition: "🍂 Читается только осенью северного полушария. 🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
                 },
@@ -895,7 +1038,14 @@ const libraryData = {
                     description: "атлас алфавитов, стёртых из истории",
                     cover: "📘",
                     languages: {
-                        "Латынь": "Palaeographia Scripturarum Oblitarum"
+                        "Латынь": "Palaeographia Scripturarum Oblitarum",
+                        "Линейное письмо А": "𐘀𐘁𐘂 𐘃 𐘀𐘁𐘂", 
+                        "Фестский диск": "𐇠𐇡𐇢 𐇣 𐇠𐇡𐇢", 
+                        "Протоиндское письмо": "▨▨▨ ▨ ▨▨▨", 
+                        
+                        "Письмо ронго-ронго": "⧈⧈⧈ ⧈ ⧈⧈⧈", 
+                        "Комбинаторика слов": "u² ≡ vv", 
+                        "Интерлингва": "scriptura oblita"
                     },
                     condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
                 },
@@ -905,27 +1055,45 @@ const libraryData = {
                     description: "о живых письменах",
                     cover: "📗",
                     languages: {
-                        "Латынь": "Tractatus de Litteris Spirantibus"
+                        "Латынь": "Tractatus de Litteris Spirantibus",
+                        "Древнеегипетский": "𓏏𓈖 𓂋𓏤", 
+                        "Руническое письмо": "ᚱᚢᚾᛟᛉ", 
+                        "Тангутское письмо": "𗉅𗉆𗉇 𗉈 𗉅𗉆𗉇", 
+                        "Иберийский": "⍉⍉⍉ ⍉ ⍉⍉⍉", 
+                        "Клеточные автоматы": "B3/S23", 
+                        "Сольресоль": "sol mi"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🐉 Книга — дракон на страже сокровища, которого у неё нет. Входит не входивший, берёт не бравший: разбудивший — не спал, спящий — не будил. Вынес спящий — вынес дракон, не входивший в сокровищницу, где ничего не лежало."
                 },
                 {
                     id: 69,
                     title: "О Пробелах Между Словами как Носителях Смысла",
                     cover: "📕",
                     languages: {
-                        "Латынь": "De Spatiis Inter Verba ut Portatoribus Sensūs"
+                        "Латынь": "De Spatiis Inter Verba ut Portatoribus Sensūs",
+                        "Эламский": "ku-ti-iš ha-an-ik", 
+                        "Готский": "razda qainons", 
+                        "Протоэламское письмо": "▨▨▨ ▨ ▨▨▨", 
+                        "Сабейский": "𐩠𐩡𐩢 𐩣 𐩠𐩡𐩢", 
+                        "Теория информации": "H(X) = −Σ pᵢ log pᵢ", 
+                        "Идиом Неутраль": "parol spatia"
                     },
-                    condition: "🍂 Читается только осенью северного полушария. 🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🦉 Сова Минервы: читается в сумерках, наступивших до выдачи."
                 },
                 {
                     id: 70,
                     title: "Каллиграфия Печатей: Как Почерк Выдаёт Колдуна",
                     cover: "📙",
                     languages: {
-                        "Латынь": "Calligraphia Signaculorum: Quomodo Manus Magum Prodat"
+                        "Латынь": "Calligraphia Signaculorum: Quomodo Manus Magum Prodat",
+                        "Древнеарабский": "sajʿ kāhin", 
+                        "Угаритский": "𐎀𐎗𐎐𐎚 𐎁𐎈𐎗𐎚", 
+                        "Мандейское письмо": "wyxtg bgy", 
+                        "Валлийский": "awen drych", 
+                        "Байесовский вывод": "P(H|E) = P(E|H)P(H)/P(E)", 
+                        "Окциденталь": "scrir"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🦄 Срок выдачи считается из невыданного экземпляра: на читателя записан один, не выдан — другой. Читается срок невыданного — невыданное не возвращают, возвращает не читавший выданного: списание идёт по экземпляру, которого в руках не держали, державший не списан."
                 }
             ]
         },
@@ -942,27 +1110,43 @@ const libraryData = {
                     title: "О Невозможности Перевода Истинных Имён",
                     cover: "📕",
                     languages: {
-                        "Латынь": "De Impossibilitate Translationis Nominum Verorum"
+                        "Латынь": "De Impossibilitate Translationis Nominum Verorum",
+                        "Древнееврейский": "שם המפורש", 
+                        "Санскрит": "nāman satyam", 
+                        "Праиндоевропейский": "*h₁nómn̥", 
+                        "Теорема о неполноте": "T ⊬ Con(T)", 
+                        "Котава": "vol kotav"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🃏 Выдаётся снятием формулы с верха собрания формул; снятие перегоняется в журнал огня как запись выдачи. Срок — до нижней формулы."
                 },
                 {
                     id: 72,
                     title: "Трактат об Ошибках Переписчиков, Создавших Новых Богов",
                     cover: "📘",
                     languages: {
-                        "Латынь": "Tractatus de Erroribus Librariorum Deos Novos Creantium"
+                        "Латынь": "Tractatus de Erroribus Librariorum Deos Novos Creantium",
+                        "Коптский": "ⲧⲁⲣⲁⲡⲓⲥⲧⲉ ⲛⲓⲛⲟⲩⲧⲉ", 
+                        "Готский": "razda", 
+                        "Пехлевийский": "nāmag ī dēw", 
+                        "Хурритский": "e-ni ši-ia", 
+                        "Контекстно-свободная грамматика": "S → aSb | ε"
                     },
-                    condition: "🍂 Читается только осенью северного полушария. 🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "✴️ Выдаётся подвешиванием в атаноре: печь держит экземпляр над огнём, не выдавая; строка срока висит на крючке-градуировке."
                 },
                 {
                     id: 73,
                     title: "Словарь Ложных Друзей: Слова, Звучащие Одинаково в Разных Мирах",
                     cover: "📗",
                     languages: {
-                        "Латынь": "Lexicon Falsorum Amicorum"
+                        "Латынь": "Lexicon Falsorum Amicorum",
+                        "Авестийский": "daēva", 
+                        "Древнеперсидский": "dahyāva", 
+                        "Согдийский": "ʾxšyδʾ nβγšt", 
+                        "Древнеуйгурский": "yazmaq nom", 
+                        "Гомоморфизм": "φ(xy) = φ(x)φ(y)", 
+                        "Синдарин": "edain"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. Читается вслух только на убывающей луне."
+                    condition: "🪬 О выдаче свидетельствует журнал огня."
                 },
                 {
                     id: 74,
@@ -970,9 +1154,14 @@ const libraryData = {
                     description: "фольклорная магия",
                     cover: "📙",
                     languages: {
-                        "Латынь": "De Rumoribus in Linguam Versis"
+                        "Латынь": "De Rumoribus in Linguam Versis",
+                        "Валлийский": "awen drych", 
+                        "Древнескандинавский": "saga", 
+                        "Пали": "dhamma", 
+                        "Огамическое письмо": "᚛ᚏᚓᚄᚏᚏᚓᚄᚏᚏᚏᚏᚏᚏ", 
+                        "Марковские цепи": "P(Xₙ₊₁ = j | Xₙ = i)"
                     },
-                    condition: "🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "🧿 Печать сигилы на столе выдачи."
                 }
             ]
         },
@@ -992,7 +1181,7 @@ const libraryData = {
                     languages: {
                         "Латынь": "Notae Xel-Uttar de Lingua Arborum"
                     },
-                    condition: "🍂 Читается только осенью северного полушария. Читается вслух только на убывающей луне."
+                    condition: "Срок — семь дней от выдачи. Продления нет: просрочка не продлевает и не обязывает, она откладывает следующую выдачу на длину самой просрочки."
                 },
                 {
                     id: 76,
@@ -1001,7 +1190,7 @@ const libraryData = {
                     languages: {
                         "Латынь": "Epistolae Wei-Lo: De Docenda Lingua Ignota"
                     },
-                    condition: "🌊 Нельзя переносить через водоёмы. 🐕 Нельзя читать в присутствии охотничьих собак. Читается вслух только на убывающей луне."
+                    condition: "Громкость чтения устанавливает архивариус при выдаче: вполголоса, громче шёпота, тише речи. Шёпот чтением не считается."
                 },
                 {
                     id: 77,
@@ -1029,13 +1218,300 @@ const libraryData = {
                     cover: "📁",
                     coverImage: "images/historia-poesis-russicae.png",
                     languages: {
-                        "Латынь": "Historia Poesis Russicae Saeculi XX ut Historia Practicarum Magicarum"
+                        "Латынь": "Historia Poesis Russicae Saeculi XX ut Historia Practicarum Magicarum",
+                        "Мандейский": "šafta ḏ-haškia", 
+                        "Язык Кратких Строк": "◆◆◆ ◆ ◆◆◆"
                     },
                     condition: "🔒 ЗАКРЫТЫЙ ФОНД. Выдан слушателю внутреннего круга. Разглашение стадий Великого Делания запрещено. При появлении свечения страниц закрыть тетрадь и сообщить хранителю. 🌊 Нельзя переносить через водоёмы. 🐕 Нельзя читать в присутствии охотничьих собак.",
                     hasSeparatePage: true,
                     pageUrl: "books/russian-poetry-xx.html"
                 }
             ]
-        }
+        },
+        // ============================================================
+        // РАЗДЕЛ XVI: Пограничные Языки (Речь на Границе Миров)
+        // ============================================================
+        {
+            id: "section-16",
+            title: "Раздел XVI: Пограничные Языки (Речь на Границе Миров)",
+            books: [
+                {
+                    id: 81,
+                    title: "Фонетика Озёр и Лесных Ручьёв",
+                    description: "о том, как вода запоминает слова, брошенные в неё слишком давно, и произносит их при высыхании",
+                    cover: "📘",
+                    languages: {
+                        "Латынь": "Phonetica Lacuum et Rivorum Silvestrium",
+                        "Язык Вод": "∿≈≋≈∿ ⌇⎮⌇⎮⌇",
+                        "Старославянский": "ⰀⰁⰂ Ⰳ ⰀⰁⰂ", 
+                        "Древнеанглийский": "ᛋᚩᚾᚳᚱᚫᚠᛏ ᚦᚪᚱᚪ ᛗᛖᚱᚪ ᚪᚾᛞ ᚦᚪᚱᚪ ᚹᚢᛞᚢᛒᚢᚱᚾᛖᚾᚪ"
+                    },
+                    condition: "🕯 Читается только при свече, зажжённой от другой книги. 🌫 Читается только в тумане или в дыму. ⏳ Читается только в помещении, где остановились все часы."
+                },
+                {
+                    id: 82,
+                    title: "Пунктуация Снов",
+                    description: "где в сновидении ставить запятую, чтобы не проснуться не тем, кем заснул",
+                    cover: "📗",
+                    languages: {
+                        "Латынь": "Punctatio Somniorum",
+                        "Язык Сновидцев": "✧∘○∘✧ ∘○∘ ✧∘○∘✧",
+                        "Старославянский": "Пунктꙑ сънъ", 
+                        "Древнеанглийский": "Swefnstæf", 
+                        "Древнескандинавский": "Draumastafir"
+                    },
+                    condition: "🪞 Нельзя читать перед зеркалом. 🔇 Запрещено произносить название вслух до прочтения последней страницы. 🪶 Требует писчего пера из птицы, никогда не летавшей."
+                },
+                {
+                    id: 83,
+                    title: "Падежи Судьбы",
+                    description: "грамматика причинности: почему ошибка в окончании меняет прошлое",
+                    cover: "📙",
+                    languages: {
+                        "Латынь": "Casus Fati",
+                        "Язык Оракулов": "⌛≡⌛ ≡ ⌛≡⌛",
+                        "Древнеанглийский": "ᚳᚪᛋᚢᛋ ᚹᚣᚱᛞᚪ", 
+                        "Пали": "Vibhatti Kammassa", 
+                        "Классический арабский": "إعراب القدر", 
+                        "Наречие Выбора": "⧊⧊⧊ ⧊ ⧊⧊⧊"
+                    },
+                    condition: "🧵 Страницы разрешается переворачивать только нитяной закладкой. 🌫 Читается только в тумане или в дыму."
+                },
+                {
+                    id: 84,
+                    title: "О Письменах, Которые Читают Читающего",
+                    description: "живые тексты, переписывающие того, кто держит книгу",
+                    cover: "📕",
+                    languages: {
+                        "Латынь": "De Scripturis Lectorem Legentibus",
+                        "Язык Живых Письмён": "◇△○ ✕ ◇△○",
+                        "Древнеирландский": "Scríbne Léigthóir", 
+                        "Хурритский": "eže-ni kirenzi", 
+                        "Язык Перевёрнутой Строки": "⧊⧊⧊ ⧊ ⧊⧊⧊"
+                    },
+                    condition: "🕯 Читается только при свече, зажжённой от другой книги. 🧵 Страницы разрешается переворачивать только нитяной закладкой. 🪶 Требует писчего пера из птицы, никогда не летавшей."
+                },
+                {
+                    id: 85,
+                    title: "Заметки Ксель-Уттара о Языке Корней",
+                    description: "выцарапаны шипами на изнанке листа; читаются только тем, кто уже пустил корни",
+                    cover: "📗",
+                    languages: {
+                        "Латынь": "Notae Xel-Uttar de Lingua Radicum",
+                        "Язык Корней": "🌱≡🌱 ≡ 🌱≡🌱",
+                        "Древнеанглийский": "ᚪᚹᚱᛁᛏᚢᚾᚷᚪ ᚳᛋᛖᛚ-ᚢᛏᛏᚪᚱ ᛒᛖ ᚹᚣᚱᛏᚹᚫᛚᛚ-ᛋᛈᚱᚫᚳᛖ", 
+                        "Согдийский": "nβγštʾ ʾxšyδ", 
+                        "Лувийский": "ta-ru-wa-li", 
+                        "Язык Изнанки": "▦▦▦ ▦ ▦▦▦"
+                    },
+                    condition: "🪞 Нельзя читать перед зеркалом. 🔇 Запрещено произносить название вслух до прочтения последней страницы. ⏳ Читается только в помещении, где остановились все часы."
+                }
+            ]
+        },
+        // ============================================================ 
+        // РАЗДЕЛ XVII: Эзотерическая Лингвистика (Уровни, Которых Не Было) 
+        // ============================================================ 
+        { 
+            id: "section-17", 
+            title: "Раздел XVII: Эзотерическая Лингвистика (Уровни, Которых Не Было)", 
+            books: [
+                {
+                    id: 86,
+                    title: "Тезаурус Кшар-Вез",
+                    description: "множественное число создаёт не копии вещи, а несколько равноправных оригиналов",
+                    cover: "📗",
+                    languages: {
+                        "Латынь": "Thesaurus Numeri",
+                        "Язык Счёта": "UNUM / MULTA / EODEM",
+                        "Древнеанглийский": "ᚹᚩᚱᛞᚻᚩᚱᛞ ᚳᛋᚻᚪᚱ-ᚹᛖᛋ ᛗᚪᚾᛁᚷᚠᛖᚪᛚᛞ", 
+                        "Манихейское письмо": "wyspg bgy", 
+                        "Протосинайский": "ʾlp-bʾyt", 
+                        "Наречие Не-Копий": "▧▧▧ ▧ ▧▧▧"
+                    },
+                    condition: "Выдаётся только тому, кто не просил её выдать."
+                },
+                {
+                    id: 87,
+                    title: "Странствующее Ударение",
+                    description: "ударения кочуют по слогам каждую ночь; не поспевший за ними читатель остаётся со словом-обрубком",
+                    cover: "📙",
+                    languages: {
+                        "Латынь": "Accentus Peregrinus",
+                        "Язык Слогов": "ˈ∿ ⌇́ ⌇̀",
+                        "Лямбда-исчисление": "(λx. x x) (λy. y)", 
+                        "Логика первого порядка": "∀x ∃y R(x, y)", 
+                        "Prolog": "wander(X) :- stress(X, Y), move(Y).",
+                        "Нотация Principia Mathematica": "⊢ : p ∨ ~p", 
+                        "Теория множеств ZF": "∀x∀y(∀z(z∈x ↔ z∈y) → x=y)"
+                    },
+                    condition: "Требуется залог: один слог, изъятый из вашего имени. Слог возвращается не всегда тому же владельцу."
+                },
+                {
+                    id: 88,
+                    title: "Тезаурус Гхай-Рэтт",
+                    description: "синонимы, которых нельзя заменять: каждая подмена заменяет сам предмет",
+                    cover: "📗",
+                    languages: {
+                        "Латынь": "Thesaurus Ghai-Rett",
+                        "Язык Синонимов": "≡≠≡ ≡ ≡≡≠",
+                        "Пунический": "ʾdnn mqr", 
+                        "Древнеуйгурский": "yazma nom", 
+                        "Древнетюркский": "bitig taš", 
+                        "Лямбда-исчисление": "(λs. s s) (λt. t)", 
+                        "Нотация Principia Mathematica": "⊢ . p ≡ q", 
+                        "Refal": "F { e.1 = e.1 }", 
+                        "Lisp": "(subst 'a 'b x)"
+                    },
+                    condition: "Выдаётся вместе со словарём, отрицающим его существование. Словарь сдаётся обратно первым."
+                },
+                {
+                    id: 89,
+                    title: "Двойственное Число",
+                    description: "грамматика двоих: названные во двойственном числе уже не разъединяются",
+                    cover: "📕",
+                    languages: {
+                        "Латынь": "Grammatica Dualis",
+                        "Язык Пар": "⌇⌇≡⌇⌇ ≡ ⌇≡"
+                    },
+                    condition: "Выдаётся строго в единственном экземпляре."
+                },
+                {
+                    id: 90,
+                    title: "Маргиналии Тхвэ-Сунн",
+                    description: "заметки на полях, оставленные читателями, которые ещё не родились",
+                    cover: "📔",
+                    languages: {
+                        "Латынь": "Marginalia Thvae-Sunn",
+                        "Язык Поправок": "✎≠✎ ≡ ✎≠✎"
+                    },
+                    condition: "Выдаётся только по заявлению от имени неодушевлённого предмета. Прошения, поданные людьми, возвращаются без рассмотрения."
+                },
+                {
+                    id: 91,
+                    title: "Буквальная Метафора",
+                    description: "словарь переносных значений, которые переносятся вместе с вещами",
+                    cover: "📒",
+                    languages: {
+                        "Латынь": "Metaphora Litteralis",
+                        "Язык Переносов": "⇥⌇⇥ ≡ ⌇⇥⇥"
+                    },
+                    condition: "Хранится уже прочитанной. Читается только стоя; сидя — читает сама."
+                },
+                {
+                    id: 92,
+                    title: "Украденные Вопросы", 
+                    description: "каждый вопрос в книге отвечен вопросом, и тот, что задан вслух, исчезает из языка навсегда", 
+                    cover: "📘", 
+                    languages: {
+                        "Латынь": "Quaestiones Subductae", 
+                        "Язык Интонации": "↗↘↗ ≡ ↗↘" 
+                    }, 
+                    condition: "Заявка подаётся в письменном виде и без единого вопросительного знака. Заявки с вопросами возвращаются нераспечатанными."
+                },
+                { 
+                    id: 93, 
+                    title: "Лексикон Вар-Зегг", 
+                    description: "слова, взятые в долг у языков, которых не будет", 
+                    cover: "📜", 
+                    languages: { 
+                        "Латынь": "Lexicon Var-Zegg", 
+                        "Гортанное наречие": "GHARR, ZEGG, UULL", 
+                        "Язык Определённости": "◌⸸◌ ⟊ ◌" 
+                    }, 
+                    condition: "читается только в день, название которого не содержит буквы, с которой начинается имя читателя." },
+                { 
+                    id: 94, 
+                    title: "Евхологий Дхун-Ша", 
+                    description: "благословения, которые действуют, только если их прервали на полуслове", 
+                    cover: "📒", 
+                    languages: { 
+                        "Латынь": "Euchologium Dhun-Sha", 
+                        "Язык Обрывов": "⸸⌕⸸ ≡ ⌕" 
+                    }, 
+                    condition: "последнюю строку читает не читатель. Прервавший благословение получает его целиком — в обратном порядке слов." 
+                }
+            ]
+        },
+         // ============================================================
+        // РАЗДЕЛ XVIII: Магическая Архивистика (учебники и свойства архивов)
+        // ============================================================
+        {
+            id: "section-18",
+            title: "Раздел XVIII: Магическая Архивистика",
+            books: [
+                {
+                    id: 95,
+                    title: "Порядок Открытия",
+                    description: "как открывать архив: всегда в порядке, обратном порядку закрывшего; нарушивший уносит из зала не свою папку — и не сразу это замечает",
+                    cover: "📓",
+                    languages: {
+                        "Латынь": "Ordo Apertionis",
+                        "Арамейский": "סדר פתחא",
+                        "Язык Обратного Порядка": "⌽⌽⌽ ⌽ ⌽⌽⌽"
+                    },
+                    condition: "Выдаётся с одним незаполненным полем в формуляре. Поле нельзя заполнить до чтения; после чтения заполнять некому."
+                },
+                {
+                    id: 96,
+                    title: "Срок Истечения Записи",
+                    description: "у каждой записи есть срок годности: страница, прочитанная после него, говорит не то, что на ней написано, а имя того, кто её заполнил",
+                    cover: "📔",
+                    languages: {
+                        "Латынь": "Tempus Exitus Notationis",
+                        "Сирийский": "ܙܒܢܐ ܕܫܘܠܡܐ ܕܟܬܒܐ",
+                        "Наречие Сроков": "⍟⍟⍟ ⍟ ⍟⍟⍟"
+                    },
+                    condition: "Выдаётся только в присутствии того, кто не верит в архивы."
+                },
+                {
+                    id: 97,
+                    title: "Глубина Ящика",
+                    description: "ящик глубже изнутри, чем снаружи: на дне лежат папки, внесённые не руками, и выдаёт их сам архив, не архивариус",
+                    cover: "📒",
+                    languages: {
+                        "Латынь": "Profunditas Capsae",
+                        "Классический тибетский": "སྣོད་ཀྱི་གཏེར་མ།",
+                        "Наречие Дна": "◬◬◬ ◬ ◬◬◬"
+                    },
+                    condition: "Выдаётся только по одной странице за раз."
+                },
+                {
+                    id: 98,
+                    title: "Каталог Отсутствующих", 
+                    description: "каталог книг, которых в библиотеке нет; карточка, вырванная из него, к утру стоит на полке", 
+                    cover: "📓", 
+                    languages: { 
+                        "Латынь": "Catalogus Absentium", 
+                        "Сирийский": "ܟܬܒܐ ܕܠܐ ܐܝܬܘܗܝ", 
+                        "Язык Не-Внесённого": "⧈⧈⧈ ⧈ ⧈⧈⧈" 
+                    }, 
+                    condition: "Выдаётся только по заявке с одной ошибкой в названии. Правильно написанное название не принимается и не отклоняется — заявку просто не находят." 
+                },
+            ]
+        // ------------------------------------------------------------
+        // РАЗДЕЛ XIX, Абсолютный раздел
+        // ------------------------------------------------------------
+        {
+            id: "section-19",
+            title: "Раздел XVIII: Абсолютный раздел",
+            books: [   
+                {
+                    id: 99,
+                    title: "Белая Книга Абсолюта",
+                    description: "Абсолютное Знание",
+                    cover: "⚪",
+                    languages: {
+                        "Латынь": "Liber Albus Absoluti: Sapientia Omnium Librorum",
+                        "Лямбда-исчисление": "Y = λf. (λx. f (x x)) (λx. f (x x))",
+                        "Исчисление секвенций": "Γ ⊢ Δ     Δ ⊢ Γ",
+                        "Теория категорий": "F: C → D, U: D → C ⊢ F ⊣ U",
+                        "Линейное письмо А": "𐘀𐘁𐘂 𐘃 𐘀𐘁𐘂",
+                        "Фестский диск": "𐇠𐇡𐇢 𐇣 𐇠𐇡𐇢",
+                        "Протоиндское письмо": "▨▨▨ ▨ ▨▨▨"
+                    },
+                    condition: "Выдаётся только тому, кто вернул все остальные книги. До этого название в каталоге не находится — ни по одному запросу, включая верный. Возвращает книгу не читатель: она возвращается сама, когда дочитано то, чего в ней не было."
+                },
+            ]
+        },
     ]
 };
